@@ -83,3 +83,17 @@ CheckFirst: a phone-friendly web page that helps older adults check whether a me
 **Evidence.** No new commits; this entry is the design review itself.
 
 **Next.** First, make the changes from the design review. Second, build the email forwarding method. Third, interview other people, specifically older adults.
+
+## 2026-11-20 — Feedback from my mom
+
+**Stage:** Test
+
+**What I did.** I sent my mom the link to my website and asked her for feedback. She's about 53, so she's outside the age group the website is meant for. She tried both practice mode and the message check with messages she'd actually gotten.
+
+**What I learned.** First, she didn't realize there were multiple practice questions. Her first reaction was "Oh, everything is a scam. Is there anything that's not a scam?" I told her practice mode has 12 questions, 8 scams and 4 real ones. Then she clarified that she meant the message check. Most of the links she tried, ones she knew were not scams, came back as "This looks like a scam, please do not tap any links." She said, "Ideally this should have been an okay link, because I have used this." She tested another link she knew was a real website, and it again said scam. The main reasons it gave were that it was a shortened URL that hides where it actually goes, and that the link contained what looks like a bank name, which scammers often use. Her real messages did come from her bank. She said, "I think in general it's difficult to say if it's a scam or not." Her suggestion was that the website should check whether the link goes to a legit website. Then she showed me a payout message from one of her banks. She really liked the "what to do" message at the end, which said to contact Kotak Life directly using the phone number on your policy or their official website. She said that part was good. Her main feedback was that on top of the API we're using, the website itself should check the link, instead of making the person check whether it's legitimate. If the link goes to a 404 page that doesn't exist, the website should tell them directly that it isn't a real link.
+
+**What changed because of it.** After hearing this feedback, I think the website is currently too cautious. It flags real links just because they're shortened and full of random letters, and some real links are temporary, made for one-time use. The plan is for the website to check the link itself so the user doesn't have to. For example, an agent could click the link and look at the website it opens. If it's a real website that looks legit, the message is fine. If it's a dead end, leads to some sketchy business, or tries to get permissions, it's a scam. I'm not changing practice mode for now, because my eventual goal is to have many more questions instead of the 12 I made myself.
+
+**Evidence.** No new commits; this entry is my mom's feedback.
+
+**Next.** Build a way for the website to check the link itself, maybe by adding another AI model or training my own agent to do it. This tests whether having the website check where a link goes cuts down the false "scam" results for real messages, without the older adult ever having to click the link.
