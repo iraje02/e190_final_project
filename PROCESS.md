@@ -97,3 +97,19 @@ CheckFirst: a phone-friendly web page that helps older adults check whether a me
 **Evidence.** No new commits; this entry is my mom's feedback.
 
 **Next.** Build a way for the website to check the link itself, maybe by adding another AI model or training my own agent to do it. This tests whether having the website check where a link goes cuts down the false "scam" results for real messages, without the older adult ever having to click the link.
+
+## 2026-11-28 — Making the current tab green, and an old CSS file
+
+**Stage:** building, Test
+
+**What I did.** I acted on Fia's design review feedback about the top tabs (#19). My first try only filled the current tab green, but "Check a message" was still dark all the time. I decided the Check tab should only be dark green when I'm on the check page where I paste stuff, Practice only when I'm in practice mode, and the home tab only on the home page. I renamed "How it works" to "Home," so the tabs now read Home, Check a message, Practice. I also kept Check green on the result screen, since that's part of checking.
+
+**What I learned.** After I merged #19 and Railway updated, the website showed the new "Home" tab, but the current tab was still a very faint, thin light green halo instead of the dark filled tab. Railway had the new CSS, but my browser was still using the old style.css file it had saved. The server never told browsers to check for a newer copy, so the browser reused its saved one. Older adults wouldn't know to hard refresh, so any style change I make could look broken to them.
+
+**What changed because of it.** I changed main.py so the server tells browsers to check for a newer page, style.css and app.js every time (#20). If nothing changed, the server just says "not changed," so it's still fast.
+
+**Working with AI.** I stopped Claude Code partway through deleting the branch to point out that the live site still showed the halo. Instead of changing the CSS again, it checked what the live site was actually serving and found the CSS was already right.
+
+**Evidence.** #19 (fe26490, f2c8c3a, a937633: active tab green, Home tab, Check green on results), #20 (e79fabe: browsers check for newer files)
+
+**Next.** Once #20 is live, check the tabs on my phone. After I confirm that works, I'll go back to improving practice mode, using AI models to write examples of scams so there aren't any repeats.
