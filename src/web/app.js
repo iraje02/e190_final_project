@@ -8,8 +8,10 @@ function go(name, scrollId) {
   }
 
   // Mark the nav button for the screen we're on; style.css fills it green.
+  // The result screen is part of checking, so it keeps "Check a message" green.
+  const tab = name === "result" ? "check" : name;
   for (const button of document.querySelectorAll(".nav-links button")) {
-    if (button.dataset.go === name) {
+    if (button.dataset.go === tab) {
       button.setAttribute("aria-current", "page");
     } else {
       button.removeAttribute("aria-current");
