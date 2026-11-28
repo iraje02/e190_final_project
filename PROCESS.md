@@ -69,3 +69,17 @@ CheckFirst: a phone-friendly web page that helps older adults check whether a me
 **Evidence.** #11 (Safe Browsing), #12 (practice mode), #13 (database), #14 (psycopg 3 driver fix), 1a8557c (CLAUDE.md mistakes to avoid)
 
 **Next.** Test the live site with older adults (the paste test and practice mode), have the LLM write practice messages, and start the cost-benefit analysis using the token counts.
+
+## 2026-11-17 — Design review with Carlos and Fia
+
+**Stage:** Test
+
+**What I did.** On November 16th we had a design review in class. I presented my working website to two of my peer reviewers, Carlos and Fia, one at a time. During the review we also tested the check live with a real email one of my classmates had sent me.
+
+**What I learned.** In my first review, Carlos said the training is really good and the main function works. He said practice mode is really well done but needs more examples. The one thing he'd change is how hyperlinks are handled: in a scam it's easy to hide sketchy links, so they might sneak by. A link in an email can show one name while the link actually attached goes somewhere else. When you copy the email, you may only get the name that's shown, not the real link you'd go to if you clicked it. Forwarding the email would keep the real hyperlink. The live test showed a related problem. When I pasted just the hyperlink from my classmate's email, the check called it a scam. When I pasted the whole email, which is honestly very hard to do, it said it wasn't a scam, because it came from an HMC email address and was also sent to other students. In my second review, Fia's first question was how people will know how to get to the app or website in the first place. She asked about a browser extension, or an easy way to get the whole email into the check, the same thing I'd noticed. She said the announcement and text size changes are a good addition because they add clarity. The thing she'd change is the top tabs. When she switched from Check message to Practice, the tab's color didn't change to confirm where she was, and that confused her. I asked whether the home page was too cluttered, and the answer was not really, which is a good sign.
+
+**What changed because of it.** This demo made me realize I want to add email forwarding, so the whole email reaches the check with its real links intact instead of only what shows when you copy it. I also want to fix how a link pasted on its own gets judged without the rest of the message. Because of Fia's feedback, I'll make the top tab change color so you can see which one you're on. Because of Carlos's feedback, I'll add more practice examples, using an integrated AI to write them.
+
+**Evidence.** No new commits; this entry is the design review itself.
+
+**Next.** First, make the changes from the design review. Second, build the email forwarding method. Third, interview other people, specifically older adults.
