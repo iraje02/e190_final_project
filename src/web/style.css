@@ -53,7 +53,12 @@ p { margin: 0; }
 .nav-links button:hover { background: var(--sage); }
 .nav-links button.nav-primary { background: var(--ink); color: var(--cream); }
 .nav-links button.nav-primary:hover { background: var(--ink-soft); }
-.nav-links button[aria-current="page"] { box-shadow: 0 0 0 3px var(--sage-deep); }
+/* The tab for the screen you're on is filled green, so you can see where you are. */
+.nav-links button[aria-current="page"],
+.nav-links button[aria-current="page"]:hover { background: var(--green); border-color: var(--green); color: var(--cream); }
+/* While you're on another tab, "Check a message" drops its dark fill so only the current tab stands out. */
+.nav-links:has([aria-current]) .nav-primary:not([aria-current]) { background: var(--white); color: var(--ink); }
+.nav-links:has([aria-current]) .nav-primary:not([aria-current]):hover { background: var(--sage); }
 .size-control { display: flex; align-items: center; gap: 10px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); }
 .size-control span { font-weight: 700; line-height: 1; }
 .size-control input { width: 96px; accent-color: var(--ink); height: 32px; margin: 0; }
