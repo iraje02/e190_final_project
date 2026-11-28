@@ -432,3 +432,17 @@ def progress(code: str):
 
 # CSS and JavaScript for the page, at /static/style.css and /static/app.js.
 app.mount("/static", StaticFiles(directory=WEB_DIR), name="static")
+
+
+@app.middleware("http")
+async def always_check_for_new_files(request, call_next):
+    """Tell browsers to ask for a newer copy of the page, CSS and JavaScript on every visit.
+
+    Without this, a browser can keep using an old style.css after we deploy a change.
+    "no-cache" still lets the browser keep its copy; it just checks first, and the
+    server answers "not changed" (fast) or sends the new file.
+    """
+    response = await call_next(request)
+    if request.url.path == "/" or request.url.path.startswith("/static/"):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
