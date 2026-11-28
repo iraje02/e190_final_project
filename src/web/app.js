@@ -7,9 +7,11 @@ function go(name, scrollId) {
     document.getElementById("view-" + view).hidden = view !== name;
   }
 
-  // Outline the nav button for the screen we're on (but not "How it works", which only scrolls).
+  // Mark the nav button for the screen we're on; style.css fills it green.
+  // The result screen is part of checking, so it keeps "Check a message" green.
+  const tab = name === "result" ? "check" : name;
   for (const button of document.querySelectorAll(".nav-links button")) {
-    if (button.dataset.go === name && !button.dataset.scroll) {
+    if (button.dataset.go === tab) {
       button.setAttribute("aria-current", "page");
     } else {
       button.removeAttribute("aria-current");
