@@ -170,8 +170,8 @@ footer .wrap { display: grid; gap: 14px; }
 .field-label { display: block; font-weight: 700; margin-bottom: 10px; }
 textarea { width: 100%; min-height: 220px; padding: 18px; border: 2px solid var(--line); border-radius: 14px; background: #FCFBF8; line-height: 1.5; resize: vertical; }
 textarea:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 4px var(--sage); }
+/* The two buttons stack, each full width, so neither label wraps at any screen size. */
 .check-actions { display: grid; gap: 12px; margin-top: 16px; }
-@media (min-width: 560px) { .check-actions { grid-template-columns: auto 1fr; } }
 .small-note { margin-top: 16px; font-size: .85rem; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; }
 .small-note svg { flex: none; margin-top: 2px; }
 .aside h2 { font-size: 1.2rem; }
@@ -220,6 +220,8 @@ textarea:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 4px 
 .btn:disabled { opacity: .6; cursor: progress; }
 .todo .money-rule { margin-top: 14px; font-size: .9rem; color: #CBD6CE; }
 .pill-sage { background: var(--sage); color: var(--ink); }
+/* A link Google hasn't flagged: neutral grey, and it wraps (pills don't), since it's a full sentence. */
+.link-note { font-size: .8rem; padding: 6px 12px; border-radius: 10px; background: var(--cream-deep); color: var(--ink); }
 
 /* ---------- Practice ---------- */
 /* A practice text message, drawn like a phone conversation. */
@@ -235,8 +237,6 @@ textarea:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 4px 
 .email-body { padding: 16px; white-space: pre-wrap; }
 /* The answer buttons and what shows after answering. */
 .answer-buttons { display: grid; gap: 14px; }
-.btn-scam { background: var(--rust); color: #FBF3EC; }
-.btn-scam:hover { background: #7A3010; }
 .feedback { display: grid; gap: 14px; padding: 26px; border-radius: 22px; }
 .feedback-right { background: var(--sage); border: 2px solid var(--green); }
 .feedback-wrong { background: var(--rust-soft); border: 2px solid var(--rust); }
