@@ -39,7 +39,8 @@ document.addEventListener("click", (event) => {
 const sliders = [document.getElementById("size-d"), document.getElementById("size-m")];
 
 function setTextSize(px) {
-  document.documentElement.style.setProperty("--text-size", px + "px");
+  // Slider values are pixels at the browser's default size (16px), so 20 becomes 1.25rem.
+  document.documentElement.style.setProperty("--text-size", px / 16 + "rem");
   for (const slider of sliders) {
     slider.value = px;
   }
@@ -363,7 +364,7 @@ function showFeedback(data) {
   document.getElementById("feedback-signs-box").hidden = data.signs.length === 0;
 
   document.getElementById("feedback-explanation").textContent = data.explanation;
-  document.getElementById("practice-next").textContent =
+  document.getElementById("practice-next-label").textContent =
     questionNumber < ROUND_LENGTH ? "Next message" : "See my score";
 
   practiceChoices.hidden = true;
