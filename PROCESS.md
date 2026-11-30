@@ -225,3 +225,32 @@ Known gap: a link written with one slash (http:/...) is never found.
 2. Fix the dead-link case for real messages like bigbasket.
 3. A separate PR to show "This link goes to: ..." on the result page.
 4. Use the token numbers for the cost-benefit analysis.
+
+## 2026-11-30 — AI design review of the live site
+
+**Stage:** Test, Ideate
+
+**What I did.** I asked Claude (in a claude.ai chat, using a frontend-design skill) to review the live CheckFirst site for UI/UX problems. It opened the site in a browser, took screenshots at laptop width (1280px) and phone width (390px), ran one real check on a fake USPS text, and answered one practice question. It also read my repo to match its suggestions to my files. This was an AI review, not a test with real users. No older adults have tried the site yet.
+
+What it found:
+- **Phone layout:** the sticky header takes about 196px of an 844px screen, and the big "Is this a scam?" card starts about 1,500px down because the phone illustration is in the way.
+- **Link check wording:** on a scam result, the link check says "Not on Google's list" in a neutral pill. Someone could read that as Google saying the link is safe.
+- **Phone numbers:** the model's "What to do" gave a specific number (USPS 1-800-275-8777). It's real, but the model could make one up, and it goes against my own "use a number you already trust" advice.
+- **Practice buttons:** "Scam" is filled rust and "Not a scam" is an outline, which hints at the answer.
+- **Repeated choices:** the home page offers Check and Practice three times (nav, hero buttons, cards).
+- **Smaller issues:** all-caps labels are harder to read, and the "Check this message" button wraps onto two lines.
+
+**What I learned.**
+- I was surprised how well the frontend-design skill in Claude spotted design choices and errors while keeping my target audience, older adults, in mind.
+- I was impressed that it didn't stop at the layout. It dug into what text the site shows when a scam is found and when it isn't. It also suggested never giving out phone numbers in "What to do", to keep users safe.
+
+**What changed because of it.** I split the fixes into three branches, one task each, and did all three:
+1. **Phone home page (#30):** on phones the header no longer sticks, the illustration is hidden, the duplicate hero buttons are gone, and the all-caps labels are removed. Measured at 390px, the "Is this a scam?" card now starts at 599px instead of 1,401px. The top banner fits on one line, and the nav labels no longer wrap. Removing the hero buttons left some unused scroll code in `app.js`, which I removed in a follow-up (#31). That PR got merged into the old branch instead of `main`, so #32 brought it to `main`.
+2. **Result and practice screens (#33):** a link Google hasn't flagged now shows a grey note: "Google hasn't flagged this link yet. New scam links often aren't listed." The credit line says "Link check by Google Safe Browsing." Both practice buttons now use the same outline style, so rust only appears in the feedback after a wrong answer. The two check-page buttons stack, so neither label wraps.
+3. **No phone numbers (#34):** a new rule in SYSTEM_PROMPT says never to give phone numbers, web addresses or email addresses in the next step or reasons. Instead, it points people to the official app or website they already know, or the number on their card or a bill. The scam-tester showed it didn't change any verdicts: dangerous misses stayed at 0 of 51, false alarms at 0 of 42, and unneeded worry at 8 of 42. None of the 114 next steps had a phone number, web address or email address. One reason named a scam's own link (ngrok.io) to say it wasn't the real site.
+
+**Working with AI.** I used one AI to review what another AI helped me build. I took every suggestion as it was. I gave Claude Code the fixes as detailed prompts, one branch each, and asked for before/after screenshots at 390px and 1280px before each PR. I kept the prompt change separate from the CSS changes so the scam-tester could show whether it changed any verdicts.
+
+**Evidence.** #30 (70557f2), #31/#32 (ccd1c13), #33 (da1ca6d), #34 (ae74d89). Scam-tester run after the prompt change: [2026-11-30-0332.md](tests/results/2026-11-30-0332.md), compared with [2026-11-29-1750.md](tests/results/2026-11-29-1750.md).
+
+**Next.** Get at least one older adult to try the site on their own phone. That tests whether the phone fixes actually make Check easy to find without help.
