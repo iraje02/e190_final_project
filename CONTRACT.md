@@ -60,6 +60,7 @@ Before the model sees a message, the server finds out where each link really goe
 - Both the original link and where it ends up go to Safe Browsing. If either is flagged, the result is **Likely scam**.
 - A link that doesn't work (not found, no such website, or no answer in time) is neutral: the user is told it doesn't work, but it's never reassuring and never proof of a scam.
 - If a link can't be followed, say so, and never treat that link as fine (rule 4).
+- **Known limit:** the server looks up a website's address once to check it's not private, and the request then looks it up again by itself. A scam site that controls its own address lookups could give a public address the first time and a private one the second time ("DNS rebinding"), so that one request could reach a private address. The risk is low, because the request only asks for headers, sends no cookies or data, and only the website's name goes back to the model.
 
 ## Stretch goals (only after the above works)
 
