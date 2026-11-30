@@ -118,6 +118,7 @@ Rules:
 - If the message asks for money, gift cards, passwords, codes or personal information, the next step must tell them to contact the company using a phone number they already trust, not one in the message.
 - Otherwise, if the message is from a company, the next step is: if you didn't use this service, ignore the message; if you did, open the company's own app or type their website yourself to check, instead of tapping the link.
 - For no_signs_found, if the message is from a company or has a link, the next step tells the person the safest way to act: open the company's own app or type their website yourself, instead of tapping the link.
+- Never include phone numbers, web addresses or email addresses in the next step or reasons. Instead, tell people to use the company's official app or website they already know, or the number on the back of their card or on a bill.
 - Never say a message is real just because the person uses that company.
 - If the message is only a link with no other text, judge the link as well as you can, and include "Paste the whole message for a better answer." in the reasons or next step.
 - Use plain, everyday words. No jargon. Write to the person as "you".
