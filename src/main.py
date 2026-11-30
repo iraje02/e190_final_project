@@ -142,11 +142,26 @@ LINK_PATTERN = re.compile(
 )
 
 
+# Every real web ending (top-level domain, like com, in or xyz), from the official list at
+# https://data.iana.org/TLD/tlds-alpha-by-domain.txt. Lines starting with # are comments.
+TLDS = {
+    line.strip().lower()
+    for line in (Path(__file__).parent / "tlds.txt").read_text().splitlines()
+    if line.strip() and not line.startswith("#")
+}
+
+
 def find_links(message):
     """Return up to MAX_LINKS links from the message, in order, without repeats."""
     links = []
     for match in LINK_PATTERN.findall(message):
         link = match.rstrip(".,;:!?)\"'")  # drop punctuation that ends the sentence
+        # A bare word.word (no http:// or www.) only counts if it ends in a real web ending,
+        # so "here.thanks" (a missing space after a full stop) isn't treated as a link.
+        if not link.lower().startswith(("http://", "https://", "www.")):
+            ending = link.split("/")[0].rsplit(".", 1)[-1].lower()
+            if ending not in TLDS:
+                continue
         if link not in links:
             links.append(link)
     return links[:MAX_LINKS]
