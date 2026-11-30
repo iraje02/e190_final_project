@@ -91,6 +91,10 @@ in this order:
    average input and output tokens per check.
 6. **What was tested**: the git short hash and the test set file
    (tests/checkfirst_test_set.csv).
+7. **All answers**: one table with a row for every message in the test set, in id
+   order, with columns id, group, run 1, run 2, run 3. Write "failed" for a failed
+   run. This is so answers can be compared between reports. It doesn't change
+   the scoring.
 
 # Step 7: Reply
 
