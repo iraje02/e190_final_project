@@ -2,7 +2,7 @@
 // Each screen is a <main id="view-..."> in index.html. Only one is shown at a time.
 const VIEWS = ["home", "check", "result", "practice"];
 
-function go(name, scrollId) {
+function go(name) {
   for (const view of VIEWS) {
     document.getElementById("view-" + view).hidden = view !== name;
   }
@@ -21,19 +21,15 @@ function go(name, scrollId) {
   // Opening the Practice screen starts a new round of 5.
   if (name === "practice") startPractice();
 
-  // Scroll to a section if one was asked for, otherwise to the top.
-  if (scrollId) {
-    document.getElementById(scrollId).scrollIntoView({ behavior: "smooth" });
-  } else {
-    window.scrollTo(0, 0);
-  }
+  // Start each screen at the top.
+  window.scrollTo(0, 0);
 }
 
-// Any button with data-go="screen" or data-scroll="section-id" moves around the page.
+// Any button with data-go="screen" switches to that screen.
 document.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-go], [data-scroll]");
+  const button = event.target.closest("[data-go]");
   if (button) {
-    go(button.dataset.go || "home", button.dataset.scroll);
+    go(button.dataset.go);
   }
 });
 
