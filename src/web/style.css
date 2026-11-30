@@ -28,7 +28,7 @@ a { color: var(--green); }
 @media (min-width: 800px) { .wrap { padding: 0 40px; } }
 h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.015em; }
 p { margin: 0; }
-.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
+.eyebrow { font-size: .8rem; font-weight: 700; color: var(--green); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- Buttons ---------- */
@@ -44,7 +44,8 @@ p { margin: 0; }
 /* ---------- Top bar + nav ---------- */
 .notice-bar { background: var(--ink); color: var(--cream); font-size: .8rem; }
 .notice-bar .wrap { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; text-align: center; }
-.nav { background: var(--cream); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+/* The header only stays on screen at desktop width. On a phone it would cover a quarter of the screen. */
+.nav { background: var(--cream); border-bottom: 1px solid var(--line); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
 .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.25rem; color: var(--ink); text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; }
 .logo-mark { width: 40px; height: 40px; border-radius: 12px; background: var(--ink); display: grid; place-items: center; }
@@ -62,19 +63,20 @@ p { margin: 0; }
 .size-mobile input { flex: 1; accent-color: var(--ink); height: 40px; margin: 0; }
 .size-desktop { display: none; }
 @media (min-width: 1000px) {
+  .nav { position: sticky; top: 0; z-index: 10; }
   .nav-links { display: flex; }
   .nav .size-desktop { display: flex; }
   .nav .size-mobile { display: none; }
 }
 
 /* ---------- Hero ---------- */
-.hero { padding: 40px 0 56px; }
+.hero { padding: 32px 0 28px; }
 .hero-grid { display: grid; gap: 40px; align-items: center; }
-.hero h1 { font-size: 2.2rem; margin-top: 12px; }
+.hero h1 { font-size: 2.2rem; }
 .hero h1 em { font-style: normal; color: var(--green); }
 .hero-lead { margin-top: 18px; font-size: 1.1rem; color: var(--muted); max-width: 32ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.trust { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; font-size: .85rem; color: var(--muted); }
+.trust { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 24px; font-size: .85rem; color: var(--muted); }
 .trust span { display: inline-flex; align-items: center; gap: 8px; }
 @media (min-width: 800px) {
   .hero { padding: 72px 0 88px; }
@@ -97,7 +99,8 @@ p { margin: 0; }
 .tag-1 { top: 120px; left: -8px; }
 .tag-2 { top: 236px; right: -14px; }
 .verdict { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); background: var(--rust); color: #FBF3EC; border-radius: 14px; padding: 12px 18px; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow); white-space: nowrap; }
-@media (max-width: 420px) { .tag-1 { left: 0; } .tag-2 { right: 0; } }
+/* On a phone the picture pushed the Check card far down the page. It's aria-hidden, so nothing is lost. */
+@media (max-width: 799px) { .phone-scene { display: none; } }
 
 /* ---------- Sections ---------- */
 .section { padding: 56px 0; }
@@ -248,10 +251,10 @@ textarea:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 4px 
 .links-check { flex-wrap: wrap; }
 .links-check strong { overflow-wrap: anywhere; }
 
-/* Phones and small screens: show the three nav buttons as their own row under the logo,
-   three equal columns, with text allowed to wrap so they fit side by side. */
+/* Phones and small screens: show the three nav buttons as their own row under the logo.
+   Each label stays on one line; if the text is made very big, a whole button moves to the next row instead. */
 @media (max-width: 999px) {
   .nav .wrap { flex-wrap: wrap; padding-top: 12px; }
-  .nav-links { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; gap: 8px; padding-bottom: 10px; }
-  .nav-links button { justify-content: center; padding: 6px 8px; font-size: .75rem; white-space: normal; text-align: center; line-height: 1.2; }
+  .nav-links { display: flex; flex-wrap: wrap; width: 100%; gap: 8px; padding-bottom: 10px; }
+  .nav-links button { flex: 1 1 auto; justify-content: center; padding: 0 12px; font-size: .75rem; }
 }
