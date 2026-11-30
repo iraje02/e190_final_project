@@ -194,11 +194,13 @@ function showResult(message, data) {
 }
 
 // ===== 6b. Link check (Google Safe Browsing) =====
-// The words and pill style for each result the API can return.
+// The words and style for each result the API can return.
+// no_match is plain grey text, not a green badge: Google not knowing a link
+// doesn't make it safe, and new scam links usually aren't listed yet.
 const PILLS = {
   suspected_phishing: { text: "Suspected phishing", className: "pill" },
   suspected_malware: { text: "Suspected malware", className: "pill" },
-  no_match: { text: "Not on Google's list", className: "pill pill-sage" },
+  no_match: { text: "Google hasn't flagged this link yet. New scam links often aren't listed.", className: "link-note" },
 };
 
 function showLinks(links, linkCheck) {
