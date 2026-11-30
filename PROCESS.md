@@ -168,3 +168,60 @@ I worked out the test design and scoring with Claude in a claude.ai chat. Then I
 1. Change how CheckFirst treats shortened links when Google finds nothing and the message doesn't ask for money, codes or personal details. Then run the scam-tester again: unneeded worry should go down while dangerous misses stay at 0.
 2. Later, have the server follow a link to where it really goes, and tell the person if it's dead, which was my mom's suggestion.
 3. Use the token numbers to start the cost-benefit analysis.
+
+## 2026-11-29 — Using the scam-tester to fix too much "be careful"
+
+**Stage:** Test, Prototype, Define
+
+**What I did.** Today I used my scam-tester subagent to try to fix CheckFirst's biggest problem: it says "be careful" on real messages too often. I made four changes, one at a time, and ran the full test set (38 messages × 3 runs = 114 checks) after each one. The last run tested the link finder fix together with link following, on main.
+
+1. **Prompt rules (ff51f11).** I added plain-English rules to the check prompt:
+   - a shortened link isn't a warning sign by itself
+   - receipts and delivery updates are normal unless they ask for money or details
+   - "you may not have asked for this" isn't a warning sign
+   - a "no warning signs" answer still tells you to open the company's own app instead of tapping the link
+
+   I made the decisions about what should count as suspicious myself, then had Claude Code write them into the prompt. I was careful not to write rules about specific test messages, like "Kotak links are fine," because that would only raise the score. Unneeded worry went from 17 to 15 of 42, and the reasons showed the model was ignoring the new rules. It also cost 29% more input tokens. I merged it after seeing that small improvement. I decided to keep it because the safer next step and "never say a message is real just because you use that company" are good for users, even though the score didn't measure them.
+
+2. **Link following (#25, 58cdf9d).** This was my mom's idea: the server finds out where a link really goes, so the person doesn't have to tap it. It follows redirects with header-only requests (it never opens the page), sends both the original and the real destination to Google Safe Browsing, and tells the model where the link goes or that it doesn't work. Red Cross was fixed: rcblood.org really goes to redcrossblood.org. But unneeded worry only went from 15 to 14, because of three problems:
+   - the link finder thought "here.thanks" in an ordinary text was a link
+   - the model treated a dead link as suspicious even though the prompt said not to
+   - "the site didn't answer" made it doubt Kotak Life
+
+3. **Putting the meaning next to the fact (65a3fc8).** Instead of a rule at the top of the prompt, each link result now says what it means right there, like "This link doesn't work. It may have expired, and that alone is not a warning sign." Unneeded worry dropped from 14 to 8. Kotak Life was fixed.
+
+4. **Link finder fix (#26).** A bare word.word only counts as a link if its ending is on the official list of web endings. I asked for the full official list instead of a short handpicked one, because scam links often use endings like .xyz or .top, and losing those would be worse than the bug. Before opening the PR, I had Claude Code show me which links were found in every test message, before and after, to make sure no real scam link was lost. Message 35 was fixed.
+
+Final result on main (941aef8):
+- Dangerous misses: 0 of 51 (same as the start)
+- False alarms: 0 of 42 (same)
+- Unneeded worry: 8 of 42 (down from 17)
+- Failed checks: 0 of 114
+- About 1,651 input and 187 output tokens per check (up from 1,216 and 190)
+
+I also improved the scam-tester once (#27). The old reports only listed mistakes, so I couldn't tell when a scam's answers changed. Now the report shows every message's answers. That showed three scams (11, 12, 14) got "be careful" every time instead of "likely scam." Earlier reports didn't list these answers, so I can't tell yet whether my changes made them weaker.
+
+**What I learned.**
+- Rules alone didn't change the model's answers. It needed real facts (where the link goes), and it followed a note placed right next to the fact much better than a rule further up the prompt.
+- Every fix has a trade-off. Telling the model a dead link isn't a warning sign helped my mom's real message, but may make scams with dead links sound softer. I haven't checked that yet.
+- My own tool had a blind spot. Because the report only showed mistakes, I couldn't see when a scam got "be careful" instead of "likely scam."
+- Security: the server visits links strangers paste, so it refuses private and local addresses, checks again at every redirect, and stops after 5 redirects. There's one known gap called DNS rebinding, where a site changes its answer between two lookups. I left it documented in CONTRACT.md because the risk is small and closing it would add a lot of code. Visiting a scam link can also tell the scammer someone opened it. That's a trade-off I accepted, and I'll discuss it in my societal-impact write-up.
+
+**What changed because of it.** CheckFirst now tells people where a link really goes and whether it works, and it warns about real messages half as often, without missing any scams. Two real messages still get "be careful":
+- **bigbasket (33):** the link really is dead, so it can't be checked. I'll fix the dead-link case later.
+- **TopResume (30):** the model keeps calling the company's own domain "shortened." I'm leaving it as a known limit.
+
+Known gap: a link written with one slash (http:/...) is never found.
+
+**Working with AI.** I worked out the decisions (what counts as suspicious, scoring, safety limits, when to stop) with Claude in a claude.ai chat. Then I gave Claude Code detailed prompts, one change per branch, with plan mode. Claude Code found the cause of each problem by running the link finder and follower on the messages that went wrong. I took control where it mattered:
+- I asked for the full list of web endings instead of a handpicked one.
+- Before merging, I asked whether the private-address check happens after the DNS lookup and at every redirect.
+- I asked for before/after link lists before opening the link-finder PR.
+
+**Evidence.** #24 (ff51f11: prompt rules; run: [2026-11-29-1649.md](tests/results/2026-11-29-1649.md)), #25 (58cdf9d: link following, 65a3fc8: meaning next to the fact, f57e963: DNS rebinding note; runs: [2026-11-29-1712.md](tests/results/2026-11-29-1712.md), [2026-11-29-1731.md](tests/results/2026-11-29-1731.md)), #26 (e6b306e: link finder), #27 (c4d4007: All answers table), #28 (run on main: [2026-11-29-1750.md](tests/results/2026-11-29-1750.md)). Baseline: [2026-11-29-1553.md](tests/results/2026-11-29-1553.md)
+
+**Next.**
+1. Check whether the dead-link wording made scams 11, 12 and 14 softer, by running the new tester on my original code (e2aacbe) and comparing.
+2. Fix the dead-link case for real messages like bigbasket.
+3. A separate PR to show "This link goes to: ..." on the result page.
+4. Use the token numbers for the cost-benefit analysis.
