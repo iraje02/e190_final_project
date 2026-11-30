@@ -113,3 +113,58 @@ CheckFirst: a phone-friendly web page that helps older adults check whether a me
 **Evidence.** #19 (fe26490, f2c8c3a, a937633: active tab green, Home tab, Check green on results), #20 (e79fabe: browsers check for newer files)
 
 **Next.** Once #20 is live, check the tabs on my phone. After I confirm that works, I'll go back to improving practice mode, using AI models to write examples of scams so there aren't any repeats.
+
+## 2026-11-29 — A scam tester, and the first "before" run
+
+**Stage:** Test, Prototype (building a test tool), Define
+
+**What I did.** After my mom's feedback, I wanted a way to know whether a change to CheckFirst makes it better or worse, instead of finding problems by chance when someone tries it. So I built a test set and a Claude Code subagent called scam-tester that runs it.
+
+For the test set I used the SMS Phishing Dataset by Mishra and Soni (Mendeley, 2022), which has 5,971 text messages labeled ham, spam or smishing. When I looked at it, I found that none of the 4,844 real (ham) messages has a link. They're mostly casual texts between friends, so on their own they can't test my mom's problem: real messages with shortened links. Most of the scams are old UK prize messages, with no package or toll scams. But there's a group of Indian scams (Paytm KYC, ATM blocked, fake Flipkart prizes) that are close to what my family actually gets. The labels also aren't spelled consistently (Smishing/smishing, spam/Spam), and some are wrong, like a real-looking Paytm FASTag receipt labeled smishing.
+
+I had Claude pick messages from the dataset:
+- one of each Indian scam template (they repeat with different phone numbers)
+- scams with links
+- a few old prize scams
+- randomly drawn English real messages
+- ads
+
+I added my own real messages and my mom's: a resume review, a Red Cross platelet message, a fake Amazon job offer I got, a Cyber Monday ad, and my mom's Kotak Life and bigbasket messages. I changed the bigbasket order ID because my repo is public. The final set is 38 messages: 17 scams, 14 real and 7 ads.
+
+I decided the scoring before running anything:
+- **Dangerous miss:** a scam answered "no signs found." This is the worst mistake.
+- **False alarm:** a real message answered "likely scam." This is my mom's problem.
+- **Unneeded worry:** a real message answered "be careful."
+- **Ads** aren't scored, just listed.
+
+At first I was going to count "be careful" as fine for real messages. Then I realized a checker that says "be careful" to everything would score 100% and still not help. It adds to the fear older adults already have about these messages, and it teaches them to ignore warnings. So "be careful" on a real message counts as its own mistake.
+
+Then I ran the "before" test on commit e2aacbe, 38 messages × 3 runs, and all 114 checks came back:
+- Dangerous misses: 0 of 51
+- False alarms: 0 of 42
+- Unneeded worry: 17 of 42
+- Failed checks: 0 of 114
+
+**What I learned.** CheckFirst catches every scam, but it worries people about real messages about 40% of the time. Six of the 14 real messages got "be careful." Four of them (TopResume, Red Cross, Kotak Life, bigbasket) were flagged mainly for their shortened links, even though Google found nothing wrong with them. The other two had no links and were flagged for being vague or unusual, including a real text asking "have u been paying money into my account?" The answers were very consistent: only one message changed between runs.
+
+Earlier I wrote that my mom saw "This looks like a scam, please do not tap any links." That was a mistake in what she told me. It never said Likely scam to her, only Be careful. The scam-tester gets the same answer for her messages now, so the test matches what she really saw.
+
+The run also gave me real cost numbers: about 1,216 input tokens and 190 output tokens per check on average.
+
+**What changed because of it.** The problem is different from what I thought. It isn't mainly false "scam" answers; it's too much "be careful," which is the fear I wanted to avoid. My point-of-view statement changes too: older adults need answers they can trust, because a checker that warns about everything adds to their fear and teaches them to ignore warnings.
+
+**Working with AI.** I built my own harness customization: a subagent at `.claude/agents/scam-tester.md`. Before it, I only found mistakes by chance, when my mom tried the site. Now I can run the same 38 messages after every change and compare. Design choices:
+- It only gets three tools: Read, Bash and Write. Its instructions say it must never change code, the prompt, CONTRACT.md, CLAUDE.md or the test set, and never "fix" things to raise its own score; the only file it may create is its results file. Bash could technically change files, so these rules are what protect my code, not a technical lock.
+- I start the server myself. It checks /health first and tells me if the app isn't running.
+- It uses one device code (tester01), so I can add up the tokens from a run.
+- It runs each message 3 times because the model isn't perfectly consistent.
+- A failed check is tried once more, then left out of the score instead of counted as wrong.
+
+I worked out the test design and scoring with Claude in a claude.ai chat. Then I gave Claude Code a detailed prompt and had it plan before writing the subagent.
+
+**Evidence.** #22 (e2aacbe: scam-tester subagent and test set; b1c7740: before run), [tests/results/2026-11-29-1553.md](tests/results/2026-11-29-1553.md)
+
+**Next.**
+1. Change how CheckFirst treats shortened links when Google finds nothing and the message doesn't ask for money, codes or personal details. Then run the scam-tester again: unneeded worry should go down while dangerous misses stay at 0.
+2. Later, have the server follow a link to where it really goes, and tell the person if it's dead, which was my mom's suggestion.
+3. Use the token numbers to start the cost-benefit analysis.
