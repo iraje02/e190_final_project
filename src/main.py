@@ -278,8 +278,11 @@ def follow_link(link):
 # How each link-following result is described to the model inside <link_check>.
 FOLLOW_WORDS = {
     "works": "It goes to {domain}.",
-    "dead": "This link doesn't work.",
-    "no_answer": "It goes to {domain}, but that site didn't say whether the page works.",
+    "dead": "This link doesn't work. It may have expired, and that alone is not a warning sign.",
+    "no_answer": (
+        "It goes to {domain}. That site didn't answer our quick check, which many sites don't, "
+        "so this alone is not a warning sign."
+    ),
     "not_followed": "We couldn't follow this link, so where it goes is unknown.",
 }
 
