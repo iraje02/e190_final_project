@@ -33,7 +33,7 @@ No accounts. The server makes a short code the first time someone visits, and th
 | Route | What it does |
 |---|---|
 | `POST /api/devices` | Make a device code |
-| `POST /api/check` | Check a pasted message: pull out links, check them with Safe Browsing, send everything to the model, save the result |
+| `POST /api/check` | Check a pasted message: pull out links, follow where they go, check them with Safe Browsing, send everything to the model, save the result |
 | `GET /api/checks?code=` | Recent checks for the home screen |
 | `GET /api/practice/next?code=` | A new practice message, aimed at the signs this user misses most |
 | `POST /api/practice/{id}/answer` | Mark an answer right or wrong and explain why |
@@ -49,6 +49,17 @@ No accounts. The server makes a short code the first time someone visits, and th
 ## New API: Google Safe Browsing
 
 Checks links in a message against Google's list of known phishing and malware sites. No match does not mean safe. Use hedged words ("suspected") and show "Advisory provided by Google."
+
+## Link following
+
+Before the model sees a message, the server finds out where each link really goes (for example, a short link that leads to a company's website) and whether it works.
+
+- Header-only requests: it never downloads or runs the page, never sends cookies, and never fills anything in.
+- At most 5 redirects and 5 seconds per link.
+- It never visits private, internal or local addresses (localhost, private networks), including when a redirect points there.
+- Both the original link and where it ends up go to Safe Browsing. If either is flagged, the result is **Likely scam**.
+- A link that doesn't work (not found, no such website, or no answer in time) is neutral: the user is told it doesn't work, but it's never reassuring and never proof of a scam.
+- If a link can't be followed, say so, and never treat that link as fine (rule 4).
 
 ## Stretch goals (only after the above works)
 

@@ -1,12 +1,16 @@
+import ipaddress
 import json
 import os
 import random
 import re
 import secrets
+import socket
+import time
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal, Optional
+from urllib.parse import urljoin, urlsplit
 
 import requests
 from fastapi import FastAPI, HTTPException
@@ -104,6 +108,8 @@ What counts as a warning sign:
 - Receipts, feedback requests, delivery updates and appointment reminders are normal, unless they ask for money, a fee, codes, a password or personal details.
 - "You may not have asked for this" is not a warning sign by itself. Don't give it as a reason; deal with it in the next step instead.
 - A message that mentions money but doesn't ask you to do anything, or only asks for a simple confirmation, is not a warning sign by itself.
+- A link that ends up at the company's own website is not a warning sign.
+- A link that doesn't work is neutral: it is never reassuring and never proof of a scam. Tell the person the link doesn't work, and judge the rest of the message as usual.
 
 Rules:
 - Never say a message is "safe". The best answer is that you found no warning signs.
@@ -117,10 +123,10 @@ Rules:
 - Use plain, everyday words. No jargon. Write to the person as "you".
 - Give a topic: a short label of 6 words or fewer, like "Text about a package" or "Email about a bank account". No names, numbers, links or personal details.
 
-The user's turn may also include <link_check> with Google Safe Browsing results for the links in the message:
+The user's turn may also include <link_check> with Google Safe Browsing results and where each link really goes:
 - A link "flagged as phishing" or "flagged as malware" means the message is likely_scam.
-- "Not on Google's list" does NOT mean a link is safe. New scam links are often not on the list yet, so still judge the link yourself.
-- If the link check could not run, judge the links from the message alone and never call them safe."""
+- "Not on Google's list" does NOT mean a link is safe. New scam links are often not on the list yet, so also look at where the link really goes.
+- If the Google check could not run, or a link could not be followed, judge that link from the message alone and never call it safe."""
 
 # ----- Google Safe Browsing -----
 SAFE_BROWSING_URL = "https://safebrowsing.googleapis.com/v4/threatMatches:find"
@@ -199,6 +205,82 @@ LINK_WORDS = {
     "suspected_phishing": "flagged as phishing",
     "suspected_malware": "flagged as malware",
     "no_match": "not on Google's list",
+    "not_checked": "Google's check could not run",
+}
+
+
+# ----- Link following -----
+# Find out where a link really goes (for example, a short link to a company's website)
+# before the model judges it. Header-only requests, so no page is ever downloaded or run.
+MAX_REDIRECTS = 5
+FOLLOW_TIME_LIMIT = 5  # seconds for one link, all its redirects together
+
+
+def is_public_host(host):
+    """True only if every address this name points to is on the public internet.
+
+    This keeps us away from localhost and private networks (like 192.168.x.x or the
+    cloud's internal 169.254.x.x). Raises socket.gaierror if the domain doesn't exist.
+    """
+    addresses = socket.getaddrinfo(host, None)
+    return all(ipaddress.ip_address(info[4][0]).is_global for info in addresses)
+
+
+def follow_link(link):
+    """Follow a link's redirects, one at a time, with header-only (HEAD) requests.
+
+    Returns (final_url, status). status is one of:
+    "works", "dead" (not found, no such domain, or no answer in time),
+    "no_answer" (the site answered with some other error, so we can't tell),
+    "not_followed" (blocked or failed, so we know nothing about where it goes).
+    """
+    url = with_scheme(link)
+    deadline = time.monotonic() + FOLLOW_TIME_LIMIT
+    try:
+        for _ in range(MAX_REDIRECTS + 1):
+            parts = urlsplit(url)
+            if parts.scheme not in ("http", "https") or not parts.hostname:
+                return url, "not_followed"
+            # Check every hop, so a redirect can't send us to a private address either.
+            try:
+                if not is_public_host(parts.hostname):
+                    return url, "not_followed"
+            except socket.gaierror:
+                return url, "dead"  # the domain doesn't exist
+            time_left = deadline - time.monotonic()
+            if time_left <= 0:
+                return url, "dead"  # took too long
+            # allow_redirects=False: we follow each redirect ourselves, after checking it.
+            # No Session, so no cookies are kept or sent.
+            response = requests.head(
+                url,
+                allow_redirects=False,
+                timeout=time_left,
+                headers={"User-Agent": "CheckFirst link checker"},
+            )
+            if response.is_redirect:
+                url = urljoin(url, response.headers["location"])  # also handles "/path" redirects
+                continue
+            if response.status_code in (404, 410):
+                return url, "dead"
+            if response.status_code < 400:
+                return url, "works"
+            return url, "no_answer"
+        return url, "not_followed"  # more than MAX_REDIRECTS redirects
+    except (requests.Timeout, requests.ConnectionError):
+        return url, "dead"  # timed out, or nothing is there
+    except Exception as error:
+        # Anything else: we know nothing, so never treat the link as fine (CONTRACT.md rule 4).
+        print(f"Link following failed: {error!r}")
+        return url, "not_followed"
+
+
+# How each link-following result is described to the model inside <link_check>.
+FOLLOW_WORDS = {
+    "works": "It goes to {domain}.",
+    "dead": "This link doesn't work.",
+    "no_answer": "It goes to {domain}, but that site didn't say whether the page works.",
+    "not_followed": "We couldn't follow this link, so where it goes is unknown.",
 }
 
 # The shape the model must answer in. The API checks the answer against this.
@@ -237,24 +319,41 @@ def check(body: CheckRequest):
     if not message:
         raise HTTPException(status_code=400, detail="Please paste a message first.")
 
-    # 1. Check the links with Google first, so the model can use the results.
+    # 1. Find out where each link goes, then check the links with Google, so the model can use both.
     links = find_links(message)
     if not links:
         link_check = "no_links"
         link_results = {}
         link_note = "<link_check>\nNo links found in the message.\n</link_check>"
     else:
+        followed = {link: follow_link(link) for link in links}  # link -> (final_url, status)
+
+        # Ask Google about each original link and, if different, where it ended up.
+        to_check = list(links)
+        for final_url, _ in followed.values():
+            if final_url not in to_check:
+                to_check.append(final_url)
         try:
-            link_results = check_links_with_google(links)
+            google = check_links_with_google(to_check)
             link_check = "ok"
-            lines = [f"- {link}: {LINK_WORDS[link_results[link]]}" for link in links]
-            link_note = "<link_check>\n" + "\n".join(lines) + "\n</link_check>"
+            link_results = {}
+            for link in links:
+                # If Google flagged either the original or the final link, use that.
+                final_verdict = google[followed[link][0]]
+                link_results[link] = final_verdict if final_verdict != "no_match" else google[link]
         except Exception as error:
-            # The lookup failed, so we know nothing about the links. Never treat them as clean.
+            # The lookup failed, so we know nothing from Google. Never treat the links as clean.
             print(f"Link check failed: {error!r}")
             link_check = "unavailable"
             link_results = {link: "not_checked" for link in links}
-            link_note = "<link_check>\nThe link check could not run this time.\n</link_check>"
+
+        # One line per link, like "- shrtsms.in/abc: not on Google's list. It goes to example.com."
+        lines = []
+        for link in links:
+            final_url, status = followed[link]
+            where = FOLLOW_WORDS[status].format(domain=urlsplit(final_url).hostname)
+            lines.append(f"- {link}: {LINK_WORDS[link_results[link]]}. {where}")
+        link_note = "<link_check>\n" + "\n".join(lines) + "\n</link_check>"
 
     # 2. Ask the model, giving it the message and the link results.
     try:
