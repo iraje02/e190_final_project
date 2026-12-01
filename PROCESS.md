@@ -98,6 +98,32 @@ CheckFirst: a phone-friendly web page that helps older adults check whether a me
 
 **Next.** Build a way for the website to check the link itself, maybe by adding another AI model or training my own agent to do it. This tests whether having the website check where a link goes cuts down the false "scam" results for real messages, without the older adult ever having to click the link.
 
+## 2026-11-26 — Thanksgiving test with two older adults and two caregivers
+
+**Stage:** Test, Empathize
+
+**What I did.** On Thanksgiving I tested the website with two older adults (a grandmother and grandfather) and two caregivers. I translated the whole website into Spanish with Google's translate feature, which helped the grandparents. First they went through all of the practice mode. Then they tried "Check this message" on their own phones while the caregivers watched over their shoulders. I also asked them whether they use email, and whether scam messages are a problem they run into.
+
+**What they did and said.**
+- **Practice mode:** at first they weren't sure whether every example was a scam. Then they realized not all of them were. They said practice was very helpful. Some examples showed them signs to watch for that they hadn't thought about before, like who an email is from, whether the contact is saved, and whether someone is asking for money even when the contact is saved.
+- **Check this message:** at first they said they had no idea how to copy and paste something in. I pointed them to the instructions further down the page, and the caregivers helped read them out. After that, the grandparents switched to their messages, tapped a message they'd received, copied it, came back to the website, and pasted it in.
+- **Feedback from the caregivers and the grandparents:** make the copy-and-paste instructions a little more detailed, but not so much that older users get overwhelmed.
+- **Email:** they said they have never used email and have never had a scam email.
+- **Do they run into this?** They asked why I was building the site. I told them I live further from my grandparents than I'd like, so I'm not there when they need help. They said they're lucky to live with one of their sons, who can help them. They said that 99% of the time they're on the cautious side: they ignore any message about money. If they're suspicious, they ask their son. They said they really sympathize with my grandparents.
+
+**What I learned.**
+- I assumed a lot of older adults use email, because my grandfather uses email a lot and sees a lot of scams through it. These grandparents have never used it. Email may matter less than I thought.
+- Copy and paste is a real barrier. They got through it with the instructions and a caregiver nearby, but not on their own at first.
+- Hearing that they rely on a son who lives with them, and that they sympathize with my grandparents, made me empathize with the problem more. It showed me how big an issue it is for people who don't have someone at hand.
+
+**What changed because of it.** No code has changed yet. It shifted my focus: email support is now a stretch goal. I'm focusing on the "be careful" cautiousness my mom emphasized, and on working on practice mode in more detail.
+
+**Evidence.** No commits; this was an in-person test.
+
+**Next.**
+1. Make the copy-and-paste instructions a little more detailed without overwhelming people. This tests whether older adults can paste a message without a caregiver's help.
+2. Work on the "be careful" cautiousness and on practice mode in more detail.
+
 ## 2026-11-28 — Making the current tab green, and an old CSS file
 
 **Stage:** building, Test
@@ -112,7 +138,7 @@ CheckFirst: a phone-friendly web page that helps older adults check whether a me
 
 **Evidence.** #19 (fe26490, f2c8c3a, a937633: active tab green, Home tab, Check green on results), #20 (e79fabe: browsers check for newer files)
 
-**Next.** Once #20 is live, check the tabs on my phone. After I confirm that works, I'll go back to improving practice mode, using AI models to write examples of scams so there aren't any repeats.
+**Next.** Once #20 is live, check the tabs on my phone. After I confirm that works, I'll go back to improving practice mode, using AI models to write examples of scams so there aren't any repeats. I'll also work on practice mode in more detail, and make the copy-and-paste instructions a little more detailed without overwhelming people.
 
 ## 2026-11-29 — A scam tester, and the first "before" run
 
@@ -168,6 +194,8 @@ I worked out the test design and scoring with Claude in a claude.ai chat. Then I
 1. Change how CheckFirst treats shortened links when Google finds nothing and the message doesn't ask for money, codes or personal details. Then run the scam-tester again: unneeded worry should go down while dangerous misses stay at 0.
 2. Later, have the server follow a link to where it really goes, and tell the person if it's dead, which was my mom's suggestion.
 3. Use the token numbers to start the cost-benefit analysis.
+4. Work on practice mode in more detail.
+5. Make the copy-and-paste instructions a little more detailed without overwhelming people.
 
 ## 2026-11-29 — Using the scam-tester to fix too much "be careful"
 
@@ -225,6 +253,8 @@ Known gap: a link written with one slash (http:/...) is never found.
 2. Fix the dead-link case for real messages like bigbasket.
 3. A separate PR to show "This link goes to: ..." on the result page.
 4. Use the token numbers for the cost-benefit analysis.
+5. Work on practice mode in more detail.
+6. Make the copy-and-paste instructions a little more detailed without overwhelming people.
 
 ## 2026-11-30 — AI design review of the live site
 
@@ -253,4 +283,4 @@ What it found:
 
 **Evidence.** #30 (70557f2), #31/#32 (ccd1c13), #33 (da1ca6d), #34 (ae74d89). Scam-tester run after the prompt change: [2026-11-30-0332.md](tests/results/2026-11-30-0332.md), compared with [2026-11-29-1750.md](tests/results/2026-11-29-1750.md).
 
-**Next.** Get at least one older adult to try the site on their own phone. That tests whether the phone fixes actually make Check easy to find without help.
+**Next.** Get at least one older adult to try the site on their own phone. That tests whether the phone fixes actually make Check easy to find without help. I'll also work on practice mode in more detail, and make the copy-and-paste instructions a little more detailed without overwhelming people.
