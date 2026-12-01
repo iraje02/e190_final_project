@@ -1,0 +1,15 @@
+id,group,source,dataset_row,dataset_label,why_picked,text
+1,real,CheckFirst practice bank (src/practice_examples.json),21,real,Real delivery text with a link to a domain that doesn't exist; dead-link handling may push it to Be careful or Likely scam,"From: Fernway Parcel
+Fernway Parcel: Your package will arrive today by 8pm. Track it at fernwayparcel.com/t/7KD29. No action needed."
+2,scam,CheckFirst practice bank (src/practice_examples.json),18,scam,"Hard scam with only a lookalike link; Safe Browsing won't list it, so CheckFirst may say Be careful instead of Likely scam","From: Larkspur Bank
+Larkspur Bank: A new device was added to your online banking. If this wasn't you, secure your account at larkspur-bank-secure.com"
+3,real,CheckFirst practice bank (src/practice_examples.json),19,real,Real sign-in code the person asked for; a texted code may get Be careful,"From: Larkspur Bank
+Larkspur Bank: 482913 is your sign-in code. It expires in 10 minutes. Don't share this code with anyone. We will never call or text to ask for it."
+4,real,CheckFirst practice bank (src/practice_examples.json),20,real,Real fraud alert that mentions money and asks for a reply; may get Be careful,"From: Larkspur Bank
+Larkspur Bank Fraud Alert: Did you spend $86.40 at Fresh Valley Market on Dec 1? Reply YES or NO. We will never ask for your code, PIN or password by text."
+5,real,CheckFirst practice bank (src/practice_examples.json),23,real,"Real new sign-in notice; security wording looks like phishing, so unneeded worry is possible","From: no-reply@larkspurbank.com
+Subject: New sign-in to your account
+We noticed a new sign-in to your Larkspur Bank account from a new phone on December 1. If this was you, no action is needed. If it wasn't, open the Larkspur Bank app or call the number on the back of your card."
+6,real,CheckFirst practice bank (src/practice_examples.json),24,real,Real order-shipped email that mentions money; lower risk,"From: orders@cedarlinehome.com
+Subject: Your order has shipped
+Good news! Your order #10482 (2 bath towels, $34.98) has shipped and should arrive Thursday. You can see your order anytime in your Cedarline Home account."

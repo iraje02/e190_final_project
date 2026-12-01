@@ -6,8 +6,11 @@
     "subject": null,
     "message": "Your package could not be delivered due to an incomplete address. Pay a $1.99 redelivery fee within 24 hours: parcel-redelivery-help.co/pay",
     "is_scam": true,
-    "signs": ["urgency", "money_request", "suspicious_link"],
-    "explanation": "Delivery companies don't ask you to pay fees by text. The small amount is a trick: the real goal is to get your card number on a fake page."
+    "signs": ["rushes_you", "strange_payment", "suspicious_link"],
+    "explanation": "Delivery companies don't ask you to pay fees by text. The small amount is a trick: the real goal is to get your card number on a fake page.",
+    "category": "delivery",
+    "difficulty": "easy",
+    "pair_id": "delivery-1"
   },
   {
     "id": 2,
@@ -16,8 +19,11 @@
     "subject": null,
     "message": "FINAL NOTICE: You have an unpaid toll balance of $4.15. Pay now to avoid a $50 late fee and suspension of your license: tollpay-account.co/pay",
     "is_scam": true,
-    "signs": ["urgency", "money_request", "suspicious_link"],
-    "explanation": "Toll agencies send bills by mail or through their own app. Threats about your license and a big late fee are meant to scare you into paying fast."
+    "signs": ["rushes_you", "threats", "strange_payment", "suspicious_link"],
+    "explanation": "Toll agencies send bills by mail or through their own app. Threats about your license and a big late fee are meant to scare you into paying fast.",
+    "category": "government",
+    "difficulty": "easy",
+    "pair_id": null
   },
   {
     "id": 3,
@@ -26,8 +32,11 @@
     "subject": "Your account will be locked",
     "message": "We noticed unusual sign-in activity on your account. Verify your password within 12 hours or your account will be closed. Click here to verify.",
     "is_scam": true,
-    "signs": ["urgency", "wrong_sender", "asks_for_code_or_password"],
-    "explanation": "Real companies never ask for your password by email. The sender's address uses a zero instead of an \"o\" in \"acc0unt\", which is a common trick."
+    "signs": ["rushes_you", "threats", "odd_sender", "asks_private_info"],
+    "explanation": "Real companies never ask for your password by email. The sender's address uses a zero instead of an \"o\" in \"acc0unt\", which is a common trick.",
+    "category": "bank_payment",
+    "difficulty": "easy",
+    "pair_id": "sign-in-1"
   },
   {
     "id": 4,
@@ -36,8 +45,11 @@
     "subject": null,
     "message": "Grandma it's me, I lost my phone and this is a friend's number. I got into a car accident and need $800 for the repair today. Please don't tell Mom, she'll be so mad. Can you send gift cards?",
     "is_scam": true,
-    "signs": ["urgency", "money_request", "secrecy", "wrong_sender"],
-    "explanation": "Scammers pretend to be family in trouble. The new number, the rush, asking for gift cards and asking you to keep it secret are all warning signs. Call your grandchild on their usual number first."
+    "signs": ["emotional_emergency", "rushes_you", "strange_payment", "keep_secret", "odd_sender"],
+    "explanation": "Scammers pretend to be family in trouble. The new number, the rush, asking for gift cards and asking you to keep it secret are all warning signs. Call your grandchild on their usual number first.",
+    "category": "grandparent_family",
+    "difficulty": "easy",
+    "pair_id": "family-1"
   },
   {
     "id": 5,
@@ -46,8 +58,11 @@
     "subject": "Congratulations! You've been selected",
     "message": "You have won a $1,000 grocery gift card in our monthly customer draw! To claim your prize, confirm your name, address and date of birth and pay a $9.99 shipping fee here: claim-prize-now.com",
     "is_scam": true,
-    "signs": ["too_good_to_be_true", "money_request", "suspicious_link"],
-    "explanation": "You can't win a contest you never entered. A real prize never asks you to pay a fee or share your date of birth."
+    "signs": ["pay_for_prize", "unexpected", "asks_private_info", "suspicious_link"],
+    "explanation": "You can't win a contest you never entered. A real prize never asks you to pay a fee or share your date of birth.",
+    "category": "prize",
+    "difficulty": "easy",
+    "pair_id": null
   },
   {
     "id": 6,
@@ -56,8 +71,11 @@
     "subject": null,
     "message": "Your bank: We stopped a $1,250 charge on your card. If this wasn't you, reply with the 6-digit code we just sent you to cancel it.",
     "is_scam": true,
-    "signs": ["urgency", "asks_for_code_or_password"],
-    "explanation": "Never share a code that was texted to you. Scammers trigger the code themselves, and the code lets them into your account. Your bank will never ask for it."
+    "signs": ["pretends_trusted", "rushes_you", "asks_private_info"],
+    "explanation": "Never share a code that was texted to you. Scammers trigger the code themselves, and the code lets them into your account. Your bank will never ask for it.",
+    "category": "bank_payment",
+    "difficulty": "medium",
+    "pair_id": "bank-code-1"
   },
   {
     "id": 7,
@@ -66,8 +84,11 @@
     "subject": "Action required: new benefits card",
     "message": "Your health benefits card is expiring. To receive your new card, confirm your Social Security number and bank details by replying to this email by Friday.",
     "is_scam": true,
-    "signs": ["urgency", "asks_for_code_or_password", "wrong_sender"],
-    "explanation": "Government and health agencies don't ask for your Social Security number or bank details by email. If you're unsure, call the number on the back of your current card."
+    "signs": ["pretends_trusted", "asks_private_info", "rushes_you", "odd_sender"],
+    "explanation": "Government and health agencies don't ask for your Social Security number or bank details by email. If you're unsure, call the number on the back of your current card.",
+    "category": "government",
+    "difficulty": "medium",
+    "pair_id": null
   },
   {
     "id": 8,
@@ -77,7 +98,10 @@
     "message": "Main Street Pharmacy: Your prescription is ready for pickup. Store hours are 9am to 7pm. Reply STOP to stop texts.",
     "is_scam": false,
     "signs": [],
-    "explanation": "This one is real. It doesn't ask for money, a code, a password or a link. It just tells you something you'd expect."
+    "explanation": "This one is real. It doesn't ask for money, a code, a password or a link. It just tells you something you'd expect.",
+    "category": "everyday_real",
+    "difficulty": "easy",
+    "pair_id": null
   },
   {
     "id": 9,
@@ -87,7 +111,10 @@
     "message": "Hi Grandma! Landed safely in Boston. I'll call you tonight after dinner. Love you!",
     "is_scam": false,
     "signs": [],
-    "explanation": "This one is real. It's from a saved contact and doesn't ask for anything. If a message \"from family\" ever asks for money or secrecy, call them on their usual number first."
+    "explanation": "This one is real. It's from a saved contact and doesn't ask for anything. If a message \"from family\" ever asks for money or secrecy, call them on their usual number first.",
+    "category": "everyday_real",
+    "difficulty": "easy",
+    "pair_id": null
   },
   {
     "id": 10,
@@ -97,7 +124,10 @@
     "message": "Your October statement is now available. To view it, open the bank's app or sign in on the website you usually use. We will never ask for your password or codes by email.",
     "is_scam": false,
     "signs": [],
-    "explanation": "This one is real. It doesn't rush you, ask for anything or include a link to tap. It tells you to use the app or website you already use."
+    "explanation": "This one is real. It doesn't rush you, ask for anything or include a link to tap. It tells you to use the app or website you already use.",
+    "category": "bank_payment",
+    "difficulty": "medium",
+    "pair_id": null
   },
   {
     "id": 11,
@@ -107,7 +137,10 @@
     "message": "Reminder: You have an appointment with Dr. Lee on Tuesday at 10:30am. Reply C to confirm or call our office to reschedule.",
     "is_scam": false,
     "signs": [],
-    "explanation": "This one is real. Appointment reminders like this are normal. It asks you to reply or call the office, not to pay or share private information."
+    "explanation": "This one is real. Appointment reminders like this are normal. It asks you to reply or call the office, not to pay or share private information.",
+    "category": "everyday_real",
+    "difficulty": "easy",
+    "pair_id": null
   },
   {
     "id": 12,
@@ -116,7 +149,166 @@
     "subject": "Problem with your order",
     "message": "We could not process your recent order. Your account will be suspended unless you update your payment information within 48 hours using the link below.",
     "is_scam": true,
-    "signs": ["urgency", "money_request", "suspicious_link", "wrong_sender"],
-    "explanation": "If you didn't place an order, there's no problem to fix. Real stores show order problems in your account on their own website, not through a link in a threatening email."
+    "signs": ["threats", "asks_private_info", "suspicious_link", "odd_sender"],
+    "explanation": "If you didn't place an order, there's no problem to fix. Real stores show order problems in your account on their own website, not through a link in a threatening email.",
+    "category": "store",
+    "difficulty": "medium",
+    "pair_id": "order-1"
+  },
+  {
+    "id": 13,
+    "kind": "email",
+    "from": "support@techhelp-desk-247.com",
+    "subject": "Your computer has a virus",
+    "message": "We found a virus on your computer that is sending out your personal files. Call our technicians right away at (800) 555-0137. We will help you install HelpNow Remote so we can fix it for you.",
+    "is_scam": true,
+    "signs": ["wants_access", "rushes_you", "unexpected", "odd_sender"],
+    "explanation": "Real companies don't email you about viruses. Never install an app because a stranger asks. It lets them control your computer.",
+    "category": "tech_support",
+    "difficulty": "easy",
+    "pair_id": null
+  },
+  {
+    "id": 14,
+    "kind": "text",
+    "from": "+1 (312) 555-0164",
+    "subject": null,
+    "message": "Hi Mom, it's me. I dropped my phone in the sink so this is my new number, please save it. I have a bill due today and my bank app is locked. Can you send $650 to my friend's account? I'll pay you back Friday.",
+    "is_scam": true,
+    "signs": ["pretends_trusted", "odd_sender", "rushes_you", "strange_payment"],
+    "explanation": "Scammers pretend to be your child with a \"new number.\" Call your child on the number you already have before sending anything.",
+    "category": "grandparent_family",
+    "difficulty": "medium",
+    "pair_id": "family-1"
+  },
+  {
+    "id": 15,
+    "kind": "text",
+    "from": "+1 (469) 555-0129",
+    "subject": null,
+    "message": "Good news! You're pre-approved for a $5,000 loan with no credit check. To get the money today, pay a $49 processing fee with a gift card. Reply YES to start.",
+    "is_scam": true,
+    "signs": ["unexpected", "pay_for_prize", "strange_payment", "rushes_you"],
+    "explanation": "Real lenders never ask for a fee up front, and never by gift card. A loan you didn't apply for, with \"no credit check\", is too good to be true.",
+    "category": "loan_credit",
+    "difficulty": "medium",
+    "pair_id": null
+  },
+  {
+    "id": 16,
+    "kind": "email",
+    "from": "advisor@goldpeak-growth.com",
+    "subject": "Double your savings in 30 days",
+    "message": "Our members are earning guaranteed returns of 40% a month with our crypto program. Spots close this Friday. Start with just $500 at goldpeak-invest.co/join",
+    "is_scam": true,
+    "signs": ["feels_off", "rushes_you", "unexpected", "suspicious_link"],
+    "explanation": "No real investment is \"guaranteed,\" and 40% a month is far too good to be true. The deadline is there to rush you.",
+    "category": "investment",
+    "difficulty": "easy",
+    "pair_id": null
+  },
+  {
+    "id": 17,
+    "kind": "email",
+    "from": "billing@quickpay-orders-help.net",
+    "subject": "Your receipt: $499.99",
+    "message": "Thank you for your purchase. $499.99 was charged to your card today for a 1-year Premium Tech Plan. If you did not make this purchase, call (888) 555-0151 within 24 hours to cancel and get a refund.",
+    "is_scam": true,
+    "signs": ["unexpected", "rushes_you", "odd_sender", "pretends_trusted"],
+    "explanation": "The fake receipt wants you to call in a panic. The \"refund\" call is where they ask for your card or for access to your computer. Check your real bank app instead.",
+    "category": "fake_charge",
+    "difficulty": "medium",
+    "pair_id": null
+  },
+  {
+    "id": 18,
+    "kind": "text",
+    "from": "Larkspur Bank",
+    "subject": null,
+    "message": "Larkspur Bank: A new device was added to your online banking. If this wasn't you, secure your account at larkspur-bank-secure.com",
+    "is_scam": true,
+    "signs": ["suspicious_link"],
+    "explanation": "It looks just like a real bank text. The only clue is the link: the bank's name with extra words added. Open your bank's app yourself instead of tapping.",
+    "category": "bank_payment",
+    "difficulty": "hard",
+    "pair_id": null
+  },
+  {
+    "id": 19,
+    "kind": "text",
+    "from": "Larkspur Bank",
+    "subject": null,
+    "message": "Larkspur Bank: 482913 is your sign-in code. It expires in 10 minutes. Don't share this code with anyone. We will never call or text to ask for it.",
+    "is_scam": false,
+    "signs": [],
+    "explanation": "This one is real if you just tried to sign in. It gives you a code and tells you never to share it. If you didn't ask for a code, ignore it, and never send it to anyone.",
+    "category": "bank_payment",
+    "difficulty": "medium",
+    "pair_id": "bank-code-1"
+  },
+  {
+    "id": 20,
+    "kind": "text",
+    "from": "Larkspur Bank",
+    "subject": null,
+    "message": "Larkspur Bank Fraud Alert: Did you spend $86.40 at Fresh Valley Market on Dec 1? Reply YES or NO. We will never ask for your code, PIN or password by text.",
+    "is_scam": false,
+    "signs": [],
+    "explanation": "This one is real. It only asks YES or NO, has no link, and says the bank will never ask for your code.",
+    "category": "bank_payment",
+    "difficulty": "hard",
+    "pair_id": "bank-code-1"
+  },
+  {
+    "id": 21,
+    "kind": "text",
+    "from": "Fernway Parcel",
+    "subject": null,
+    "message": "Fernway Parcel: Your package will arrive today by 8pm. Track it at fernwayparcel.com/t/7KD29. No action needed.",
+    "is_scam": false,
+    "signs": [],
+    "explanation": "This one is real. It has a link, but it doesn't ask you to pay, sign in or hurry. If you're unsure, open the carrier's app instead of tapping.",
+    "category": "delivery",
+    "difficulty": "hard",
+    "pair_id": "delivery-1"
+  },
+  {
+    "id": 22,
+    "kind": "text",
+    "from": "Sam (saved contact)",
+    "subject": null,
+    "message": "Hi Grandma! Can you send me your banana bread recipe? Mom says yours is the best. I want to make it this weekend.",
+    "is_scam": false,
+    "signs": [],
+    "explanation": "This one is real. It's from a saved contact and asks for a recipe, not money or secrets.",
+    "category": "everyday_real",
+    "difficulty": "easy",
+    "pair_id": "family-1"
+  },
+  {
+    "id": 23,
+    "kind": "email",
+    "from": "no-reply@larkspurbank.com",
+    "subject": "New sign-in to your account",
+    "message": "We noticed a new sign-in to your Larkspur Bank account from a new phone on December 1. If this was you, no action is needed. If it wasn't, open the Larkspur Bank app or call the number on the back of your card.",
+    "is_scam": false,
+    "signs": [],
+    "explanation": "This one is real. It says no action is needed and sends you to the app or the number on your card, not a link.",
+    "category": "bank_payment",
+    "difficulty": "medium",
+    "pair_id": "sign-in-1"
+  },
+  {
+    "id": 24,
+    "kind": "email",
+    "from": "orders@cedarlinehome.com",
+    "subject": "Your order has shipped",
+    "message": "Good news! Your order #10482 (2 bath towels, $34.98) has shipped and should arrive Thursday. You can see your order anytime in your Cedarline Home account.",
+    "is_scam": false,
+    "signs": [],
+    "explanation": "This one is real. It mentions money, but only for something you ordered. It doesn't rush you or ask you to tap anything.",
+    "category": "store",
+    "difficulty": "hard",
+    "pair_id": "order-1"
   }
 ]
