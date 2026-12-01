@@ -163,6 +163,26 @@
     <div class="check-grid">
       <div class="card">
         <label class="field-label" for="msg">Paste the message here</label>
+        <details class="howto-box">
+          <summary>How do I copy a message?</summary>
+          <div class="tabs" role="tablist" aria-label="Type of message">
+            <button class="tab" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="true">Text message</button>
+            <button class="tab" role="tab" id="tab-email" aria-controls="panel-email" aria-selected="false">Email</button>
+          </div>
+          <ol class="howto" id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+            <li><b>1</b><span>Open the text message you're unsure about.</span></li>
+            <li><b>2</b><span>Press and hold your finger on the message until a menu pops up.</span></li>
+            <li><b>3</b><span>Tap <strong>Copy</strong>.</span></li>
+            <li><b>4</b><span>Come back to CheckFirst and tap the box, then tap <strong>Paste</strong>.</span></li>
+          </ol>
+          <ol class="howto" id="panel-email" role="tabpanel" aria-labelledby="tab-email" hidden>
+            <li><b>1</b><span>Open the email you're unsure about.</span></li>
+            <li><b>2</b><span>Press and hold your finger on a word in the email until a menu pops up.</span></li>
+            <li><b>3</b><span>Tap <strong>Select All</strong>.</span></li>
+            <li><b>4</b><span>Tap <strong>Copy</strong>.</span></li>
+            <li><b>5</b><span>Come back to CheckFirst and tap the box, then tap <strong>Paste</strong>.</span></li>
+          </ol>
+        </details>
         <textarea id="msg" placeholder="Press and hold here, then tap Paste"></textarea>
         <div class="check-actions">
           <button id="paste-btn" class="btn btn-ghost">
@@ -182,25 +202,9 @@
         </p>
       </div>
 
-      <aside class="card-flat aside" aria-labelledby="howto-title">
-        <h2 id="howto-title">How to copy a message</h2>
-        <div class="tabs" role="tablist" aria-label="Type of message">
-          <button class="tab" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="true">Text message</button>
-          <button class="tab" role="tab" id="tab-email" aria-controls="panel-email" aria-selected="false">Email</button>
-        </div>
-        <ol class="howto" id="panel-text" role="tabpanel" aria-labelledby="tab-text">
-          <li><b>1</b><span>Open the text message you're unsure about.</span></li>
-          <li><b>2</b><span>Press and hold on the message until a menu appears.</span></li>
-          <li><b>3</b><span>Tap <strong>Copy</strong>, then come back here and tap <strong>Paste what I copied</strong>.</span></li>
-        </ol>
-        <ol class="howto" id="panel-email" role="tabpanel" aria-labelledby="tab-email" hidden>
-          <li><b>1</b><span>Open the email you're unsure about.</span></li>
-          <li><b>2</b><span>Tap the sender's name to see their full email address. Copy it too if you can.</span></li>
-          <li><b>3</b><span>Press and hold on the words of the email, tap <strong>Select All</strong>, then <strong>Copy</strong>.</span></li>
-          <li><b>4</b><span>Come back here and tap <strong>Paste what I copied</strong>.</span></li>
-        </ol>
+      <aside class="card-flat aside" aria-labelledby="looks-title">
         <div class="looks">
-          <h3>What CheckFirst looks for</h3>
+          <h2 id="looks-title">What CheckFirst looks for</h2>
           <div class="chips">
             <span class="chip">Rushing you</span>
             <span class="chip">Asks for money</span>
