@@ -284,3 +284,31 @@ What it found:
 **Evidence.** #30 (70557f2), #31/#32 (ccd1c13), #33 (da1ca6d), #34 (ae74d89). Scam-tester run after the prompt change: [2026-11-30-0332.md](tests/results/2026-11-30-0332.md), compared with [2026-11-29-1750.md](tests/results/2026-11-29-1750.md).
 
 **Next.** Get at least one older adult to try the site on their own phone. That tests whether the phone fixes actually make Check easy to find without help. I'll also work on practice mode in more detail, and make the copy-and-paste instructions a little more detailed without overwhelming people.
+
+## 2026-12-01 — Making the copy-and-paste instructions easy to find
+
+**Stage:** Prototype, building
+
+**What I did.** Based on the feedback the two grandparents gave me on Thanksgiving, I made the copy-and-paste instructions clearer and easier to find on the phone version. Before, the instructions came after the main text box and the Check button, so you had to scroll to see them. Now a "How do I copy a message?" drop-down sits above the box. Tap it and the steps show, with a Text message / Email toggle so only one set shows at a time. The steps are now one action each: 4 for a text message and 5 for an email. They end with "Come back to CheckFirst and tap the box, then tap Paste." The words inside the box stay the same, "Press and hold here, then tap Paste", because they continue the instructions above.
+
+**What I learned.**
+- If someone doesn't scroll and lands on the Check page unable to copy and paste a message in, they would lose interest in the website right away. They wouldn't use it, because they don't know how to do the first step.
+- Having the instructions above the box is a lot more helpful, especially on a phone.
+
+**What changed because of it.** The instructions moved from the box below the Check button into the drop-down above the paste box (#38). On the laptop they moved above the box too, which leaves the right side of the screen a little emptier, but that's fine. This is the change I needed to make after talking to the two grandparents, and I'm happy I was able to make it.
+
+**Working with AI.** First I used a claude.ai chat. I explained the problem the grandparents had: they didn't know how to copy and paste, and they didn't know what to do right away, so they looked at me for instructions during the demo. That's why I wanted to move the instructions to the top, where they don't need to scroll. Claude.ai helped me write a detailed prompt for Claude Code. It said what not to do, gave constraints like not touching certain files, and gave clear instructions on how to meet users' needs. I also wanted the instructions a little clearer, so the prompt said not to put in too much information, not to clutter the page, not to use too much text, and to keep the text simple and plain. That really helped me make the instructions more detailed but still simple for older adults, without cluttering my website. Claude Code showed me the plan and the wording before writing any code. I approved the wording, left out the step about copying the sender's email address, and kept "tap the box, then tap Paste." Its first try put the drop-down under the box, but on a phone screen it was cut off, so it moved above the box.
+
+**Evidence.** #38 (c5788e8, merged as 60dddd4).
+
+Before, on my phone: the instructions are below the Check button.
+
+![Check page before, top](process/IMG_8897.PNG) ![Check page before, instructions below](process/IMG_8898.PNG)
+
+After, on my phone: the drop-down is above the box, closed and then open.
+
+![Check page after, drop-down closed](process/IMG_8910.PNG) ![Check page after, drop-down open](process/IMG_8911.PNG)
+
+**Next.**
+1. **Practice mode:** add more than the current 12 questions. Each round has five questions, and it repeats a mix of them based on which ones people got right. So after one try, people can end up just knowing the answer to a question instead of learning to spot the scam. My assumption is that more examples, with no repeats, will help people spot more types of scams. I also think they'll get better at noticing the signs in a message or email that show it's a scam.
+2. **The 8 unnecessary warnings:** try to lower the 8 "be careful" warnings on real messages (unneeded worry, 8 of 42 in the last scam-tester run), to cut unnecessary stress. I want to find out what's causing them: the model itself, the prompt, or how the links are checked. Then I can fix it so the app gives useful information instead of neutral "be careful" warnings that don't help the user.
