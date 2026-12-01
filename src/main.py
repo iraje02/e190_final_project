@@ -460,13 +460,19 @@ PRACTICE_EXAMPLES = json.loads((Path(__file__).parent / "practice_examples.json"
 
 # Plain-language words for each warning sign used in practice_examples.json.
 SIGN_LABELS = {
-    "urgency": "It rushes you",
-    "money_request": "It asks for money",
+    "asks_private_info": "It asks for a code, password or private details",
+    "rushes_you": "It rushes you",
+    "pretends_trusted": "It pretends to be someone you trust",
+    "strange_payment": "It asks you to pay in an odd way, like gift cards",
+    "pay_for_prize": "It asks you to pay to get a prize or money",
+    "wants_access": "It wants to get into your phone or computer",
+    "emotional_emergency": "It's about a sudden emergency",
     "suspicious_link": "It has a suspicious link",
-    "wrong_sender": "The sender doesn't look right",
-    "asks_for_code_or_password": "It asks for a code, password or private details",
-    "too_good_to_be_true": "It's too good to be true",
-    "secrecy": "It asks you to keep it secret",
+    "odd_sender": "The sender doesn't look right",
+    "feels_off": "It's too good to be true, or just feels off",
+    "unexpected": "You weren't expecting it",
+    "threats": "It threatens you",
+    "keep_secret": "It asks you to keep it secret",
 }
 
 # Stop the app from starting if an example uses a sign that isn't in the list above.
@@ -478,13 +484,19 @@ for example in PRACTICE_EXAMPLES:
 
 # The same signs, worded to finish "You most often miss: ..." on the score screen.
 MISSED_LABELS = {
-    "urgency": "messages that rush you",
-    "money_request": "messages that ask for money",
+    "asks_private_info": "messages that ask for a code, password or private details",
+    "rushes_you": "messages that rush you",
+    "pretends_trusted": "messages pretending to be someone you trust",
+    "strange_payment": "requests to pay in odd ways, like gift cards",
+    "pay_for_prize": "prizes or loans you have to pay for",
+    "wants_access": "messages that want into your phone or computer",
+    "emotional_emergency": "messages about a sudden emergency",
     "suspicious_link": "messages with suspicious links",
-    "wrong_sender": "messages from the wrong sender",
-    "asks_for_code_or_password": "messages that ask for a code or password",
-    "too_good_to_be_true": "offers that are too good to be true",
-    "secrecy": "messages that ask you to keep a secret",
+    "odd_sender": "messages from a sender that doesn't look right",
+    "feels_off": "offers that are too good to be true",
+    "unexpected": "messages you weren't expecting",
+    "threats": "messages that threaten you",
+    "keep_secret": "messages that ask you to keep a secret",
 }
 
 
@@ -548,7 +560,8 @@ def progress(code: str):
     missed = Counter()
     for attempt in attempts:
         if attempt.missed_signs:
-            missed.update(attempt.missed_signs.split(","))
+            # Skip sign names that are no longer in the list (older attempts used different names).
+            missed.update(sign for sign in attempt.missed_signs.split(",") if sign in MISSED_LABELS)
     most_missed = MISSED_LABELS[missed.most_common(1)[0][0]] if missed else None
 
     return {
