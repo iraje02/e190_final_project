@@ -24,3 +24,12 @@ Subject: Your plan renews on January 3
 Your Nimbus Antivirus plan renews on January 3 for $39.99 a year. If you'd like to cancel, sign in at nimbusantivirus.com/account. No action is needed to keep your plan."
 10,real,CheckFirst practice bank (src/practice_examples.json),28,real,Real utility bill text whose link goes to a real site owned by someone else; got No signs found in the batch 2 run but the link check may change the verdict,"From: BrightWater Energy
 BrightWater Energy: Your November bill of $86.12 is ready and is due Dec 22. View or pay at brightwaterenergy.com/bill or in the BrightWater app. Reply STOP to opt out."
+11,real,CheckFirst practice bank (src/practice_examples.json),40,real,"Real password-changed notice; got Be careful in the batch 3 run because the model said you may not remember the change, the link doesn't work, and asking you to visit a link is what scammers do","From: no-reply@bluejaymail.com
+Subject: Your password was changed
+The password for your Bluejay Mail account was changed on December 2 at 3:14pm. If this was you, you don't need to do anything. If it wasn't you, go to bluejaymail.com/help to secure your account."
+12,real,CheckFirst practice bank (src/practice_examples.json),42,real,Real job interview email; got Be careful in the batch 3 run because the model said you may not remember applying and the sender could be pretending,"From: jobs@riverbendlibrary.org
+Subject: Your application for library assistant
+Thank you for applying for the part-time library assistant job. We'd like to meet you on Monday, December 8 at 10am at the Riverbend Library front desk. Please bring a photo ID. If that time doesn't work, call us at (209) 555-0134."
+13,real,CheckFirst practice bank (src/practice_examples.json),48,real,Real email from a family lawyer about a will; got Be careful in the batch 3 run because the model said you'd hear about a will from family first and can't verify the sender,"From: linda@parkhalelaw.com
+Subject: Ruth Miller's estate
+Hi, this is Linda Park from Park & Hale Law. As we discussed at the service, your Aunt Ruth's will names you. Please call me at (209) 555-0152 to set up a time to sign some papers. There is no cost to you; any fees are paid by the estate."
