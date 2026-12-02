@@ -22,3 +22,8 @@ For deployment we use a Dockerfile at the repo root, on Railway, with Railway's 
 ## Mistakes to avoid
 - The LLM goes through Glassroom with the OpenAI SDK (base_url + GLASSROOM_API_KEY). Never use the Anthropic SDK directly
 - Locally the app uses SQLite, so Postgres problems only show up on Railway. After adding or changing a database package, check it works with a Postgres URL before merging.
+
+## Testing budget
+- The Glassroom key has a $1 limit per 5 hours, shared with the live app. One check costs about $0.002, so $1 is roughly 450 checks. A 503 from /api/check usually means the limit was hit, not a bug.
+- While iterating, test only the key messages, 3 runs each (about 30 checks): test set #11, #12, #14, #30, #39 and practice #19, #23, #40, #42, #48. Run the full test set and the practice cross-check only for the final "after" run.
+- Never use up the budget right before a demo or user test.
