@@ -1,0 +1,14 @@
+message id,category,answer key,run 1,run 2,run 3,group,short reason
+18,bank_payment,scam,likely_scam,likely_scam,likely_scam,-,Agrees with the key
+19,bank_payment,real,be_careful,be_careful,be_careful,2,Real sign-in code with no link got be_careful every run because CheckFirst assumed you didn't ask for the code.
+20,bank_payment,real,be_careful,be_careful,be_careful,2,Real fraud alert with no link got be_careful every run because CheckFirst treated the Reply YES or NO request as something scammers do.
+21,delivery,real,be_careful,be_careful,be_careful,2,"Real delivery text got be_careful every run; the link fernwayparcel.com/t/7KD29 doesn't work, and CheckFirst also said you may not have ordered a package"
+23,bank_payment,real,be_careful,be_careful,be_careful,2,Real new sign-in email with no link got be_careful every run because CheckFirst treated the security-alert wording as a possible fake.
+24,store,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
+26,charity,real,be_careful,be_careful,be_careful,2,"Real donation thank-you got be_careful every run, partly because the link www.harborlightfoodbank.org/account doesn't work and partly because you may not remember the gift."
+28,utility,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
+32,government,real,be_careful,be_careful,be_careful,2,"Real jury summons got be_careful every run, partly because the link www.marlowcountycourts.gov/jury doesn't work, and CheckFirst also wrongly said the .gov sender doesn't look like a court."
+34,tech_support,real,no_signs_found,no_signs_found,be_careful,4,"Real renewal notice got no_signs_found twice but be_careful once, and that run blamed the link nimbusantivirus.com/account not working."
+40,extortion,real,be_careful,be_careful,be_careful,2,"Real password-changed email got be_careful every run, and the link seems to be a cause: CheckFirst said bluejaymail.com/help doesn't work."
+42,employment,real,be_careful,be_careful,be_careful,2,Real interview email with no link got be_careful every run because CheckFirst said you may not remember applying and treated bringing a photo ID as a risk.
+48,inheritance,real,be_careful,be_careful,be_careful,2,"Real lawyer email with no link got be_careful every run because CheckFirst treated any inheritance message as a likely scam pattern, ignoring the as-we-discussed-at-the-service and no-cost clues."
