@@ -238,11 +238,11 @@
     "kind": "text",
     "from": "Larkspur Bank",
     "subject": null,
-    "message": "Larkspur Bank: 482913 is your sign-in code. It expires in 10 minutes. Don't share this code with anyone. We will never call or text to ask for it.",
+    "message": "(You just tapped \"Sign in\" in the Larkspur Bank app.)\n\nLarkspur Bank: 482913 is your sign-in code. It expires in 10 minutes. Don't share this code with anyone. We will never call or text to ask for it.",
     "is_scam": false,
     "signs": [],
-    "explanation": "This one is real if you just tried to sign in. It gives you a code and tells you never to share it. If you didn't ask for a code, ignore it, and never send it to anyone.",
-    "category": "bank_payment",
+    "explanation": "This one is real. You just tried to sign in, so a code is expected. It also tells you never to share it. If you ever get a code you didn't ask for, ignore it, and never send it to anyone.",
+    "category": "account_security",
     "difficulty": "medium",
     "pair_id": "bank-code-1"
   },
@@ -294,7 +294,7 @@
     "is_scam": false,
     "signs": [],
     "explanation": "This one is real. It says no action is needed and sends you to the app or the number on your card, not a link.",
-    "category": "bank_payment",
+    "category": "account_security",
     "difficulty": "medium",
     "pair_id": "sign-in-1"
   },
@@ -489,7 +489,7 @@
     "is_scam": false,
     "signs": [],
     "explanation": "This one is real. It's from someone you know, about plans you'd expect, and it doesn't ask for a code, money or a tap on a link.",
-    "category": "account_takeover",
+    "category": "everyday_real",
     "difficulty": "easy",
     "pair_id": "account-1"
   },
@@ -515,7 +515,7 @@
     "is_scam": false,
     "signs": [],
     "explanation": "This one is real. It tells you about something you just did, and it says you don't need to do anything. The link is just the company's name and \"help\", the same name as the sender. If you didn't change your password, the safest move is to open the Bluejay Mail app yourself.",
-    "category": "extortion",
+    "category": "account_security",
     "difficulty": "hard",
     "pair_id": "extortion-1"
   },
