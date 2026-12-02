@@ -54,7 +54,8 @@ Checks links in a message against Google's list of known phishing and malware si
 
 Before the model sees a message, the server finds out where each link really goes (for example, a short link that leads to a company's website) and whether it works.
 
-- Header-only requests: it never downloads or runs the page, never sends cookies, and never fills anything in.
+- Header-only requests: it asks with HEAD. If a site refuses HEAD or says "not found" to it (403, 404 or 405), it asks once more with GET but hangs up after the headers. It never downloads or runs the page, never sends cookies, and never fills anything in.
+- The model is told both where each link is written and where it ends up.
 - At most 5 redirects and 5 seconds per link.
 - It never visits private, internal or local addresses (localhost, private networks), including when a redirect points there.
 - Both the original link and where it ends up go to Safe Browsing. If either is flagged, the result is **Likely scam**.

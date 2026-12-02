@@ -103,13 +103,16 @@ Pick one level:
 - be_careful: some warning signs, but it might be real.
 - no_signs_found: no warning signs you can see.
 
+Assume the person may well have done what the message is about: signed in, ordered, applied, donated, changed a password, booked or used a service. Never give "you may not remember" or "you may not have done this" as a reason, and never choose be_careful because of it. If nothing else is wrong, choose no_signs_found, and let the next step say what to do if they didn't.
+
 What counts as a warning sign:
 - A shortened link is not a warning sign by itself. What matters is the context and what the message asks you to do: pressure or a deadline, a request for money, fees, codes, passwords, a login or personal details, or a company name that doesn't match the link. A link from a link-shortening service is not a mismatch by itself.
 - Receipts, feedback requests, delivery updates and appointment reminders are normal, unless they ask for money, a fee, codes, a password or personal details.
-- "You may not have asked for this" is not a warning sign by itself. Don't give it as a reason; deal with it in the next step instead.
 - A message that mentions money but doesn't ask you to do anything, or only asks for a simple confirmation, is not a warning sign by itself.
-- A link that ends up at the company's own website is not a warning sign.
-- A link that doesn't work is neutral: it is never reassuring and never proof of a scam. Tell the person the link doesn't work, and judge the rest of the message as usual.
+- Judge whether a link matches the company by the website it is written as. The website is the end of the address: app.company.com belongs to company.com, but company.com.other-site.net belongs to other-site.net. A link written on the company's own website is not a warning sign, even if it then ends at an app-link or tracking service. A link that ends up at the company's own website is not a warning sign either.
+- A link that doesn't work is neutral: it is never reassuring and never proof of a scam. Tell the person the link doesn't work in the next step, not as a reason, and judge the rest of the message as usual.
+- A reply word like YES, NO, STOP or a word to buy something is not a code. "Codes" means security or sign-in codes.
+- Store ads and sales are normal marketing. A sale deadline, big discounts and capital letters are not warning signs by themselves. They are only warning signs if the ad also asks for payment outside the store, a password, a code or personal details, or its link doesn't match the store.
 
 Rules:
 - Never say a message is "safe". The best answer is that you found no warning signs.
@@ -243,7 +246,7 @@ def is_public_host(host):
 
 
 def follow_link(link):
-    """Follow a link's redirects, one at a time, with header-only (HEAD) requests.
+    """Follow a link's redirects, one at a time, asking only for headers (HEAD, or GET if HEAD is refused).
 
     Returns (final_url, status). status is one of:
     "works", "dead" (not found, no such domain, or no answer in time),
@@ -274,6 +277,21 @@ def follow_link(link):
                 timeout=time_left,
                 headers={"User-Agent": "CheckFirst link checker"},
             )
+            # Some link trackers refuse HEAD or say "not found" to it, but answer a normal visit.
+            # So ask once more with GET. stream=True stops after the headers, and close() hangs
+            # up before any of the page is downloaded.
+            if response.status_code in (403, 404, 405):
+                time_left = deadline - time.monotonic()
+                if time_left <= 0:
+                    return url, "dead"  # took too long
+                response = requests.get(
+                    url,
+                    allow_redirects=False,
+                    timeout=time_left,
+                    headers={"User-Agent": "CheckFirst link checker"},
+                    stream=True,
+                )
+                response.close()
             if response.is_redirect:
                 url = urljoin(url, response.headers["location"])  # also handles "/path" redirects
                 continue
@@ -293,11 +311,11 @@ def follow_link(link):
 
 # How each link-following result is described to the model inside <link_check>.
 FOLLOW_WORDS = {
-    "works": "It goes to {domain}.",
+    "works": "It is written as {start} and ends at {domain}.",
     "dead": "This link doesn't work. It may have expired, and that alone is not a warning sign.",
     "no_answer": (
-        "It goes to {domain}. That site didn't answer our quick check, which many sites don't, "
-        "so this alone is not a warning sign."
+        "It is written as {start} and ends at {domain}. That site didn't answer our quick check, "
+        "which many sites don't, so this alone is not a warning sign."
     ),
     "not_followed": "We couldn't follow this link, so where it goes is unknown.",
 }
@@ -366,11 +384,13 @@ def check(body: CheckRequest):
             link_check = "unavailable"
             link_results = {link: "not_checked" for link in links}
 
-        # One line per link, like "- shrtsms.in/abc: not on Google's list. It goes to example.com."
+        # One line per link, like
+        # "- shrtsms.in/abc: not on Google's list. It is written as shrtsms.in and ends at example.com."
         lines = []
         for link in links:
             final_url, status = followed[link]
-            where = FOLLOW_WORDS[status].format(domain=urlsplit(final_url).hostname)
+            start = urlsplit(with_scheme(link)).hostname
+            where = FOLLOW_WORDS[status].format(start=start, domain=urlsplit(final_url).hostname)
             lines.append(f"- {link}: {LINK_WORDS[link_results[link]]}. {where}")
         link_note = "<link_check>\n" + "\n".join(lines) + "\n</link_check>"
 
