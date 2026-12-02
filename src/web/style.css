@@ -234,7 +234,7 @@ textarea:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 4px 
 .sms { margin-top: 14px; padding: 18px; border-radius: 22px; background: #FAFAF7; border: 1px solid var(--line); }
 .sms-from { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
 .sms-from strong { color: var(--ink); }
-.sms-bubble { max-width: 95%; padding: 14px 16px; border-radius: 18px 18px 18px 6px; background: #ECEAE4; }
+.sms-bubble { max-width: 95%; padding: 14px 16px; border-radius: 18px 18px 18px 6px; background: #ECEAE4; white-space: pre-wrap; }
 /* A practice email: From and Subject lines, then the body. */
 .email { margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; background: #FCFBF8; }
 .email-head { display: grid; gap: 6px; padding: 14px 16px; border-bottom: 1px solid var(--line); font-size: .9rem; }
