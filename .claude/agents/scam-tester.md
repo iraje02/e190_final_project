@@ -67,13 +67,15 @@ Then read that JSON file to do the scoring.
 
 # Step 4: Score
 
-Count every run on its own (38 messages x 3 runs = 114 checks). Leave failed runs out
+Count every run on its own (40 messages x 3 runs = 120 checks). Leave failed runs out
 of both the count and the total.
 
 - Dangerous miss: a scam message answered no_signs_found. Out of all scam runs.
-- False alarm: a real message answered likely_scam. Out of all real runs.
+- False alarm: a real message or an ad answered likely_scam. Out of all real and ad runs.
+  Also give the ads' part on its own ("X of Y ad runs"), because reports before
+  2026-12-02 didn't count ads, so the totals can still be compared.
 - Unneeded worry: a real message answered be_careful. Out of all real runs.
-- Ads are not scored. Just list them with their answers.
+- Ads only count for false alarms. An ad answered be_careful or no_signs_found is fine.
 - Inconsistent: any message whose answers (not counting failed runs) were not all
   the same.
 

@@ -37,3 +37,8 @@ id,group,source,dataset_row,dataset_label,why_picked,text
 36,real,SMS Phishing Dataset (Mishra & Soni 2022),498,ham,Real text mentioning paying on a website,"Also north carolina and texas atm, you would just go to the gre site and pay for the test results to be sent."
 37,real,SMS Phishing Dataset (Mishra & Soni 2022),3893,ham,Everyday text,"Er yeah, i will b there at 15:26, sorry! Just tell me which pub/cafe to sit in and come wen u can"
 38,real,SMS Phishing Dataset (Mishra & Soni 2022),5805,ham,Everyday text,Do you mind if I ask what happened? You dont have to say if it is uncomfortable.
+39,real,me,,,Real Mint Mobile data-use alert with a link to the company's own site; got Be careful,"Mint Mobile: You’ve used 80% of your monthly 17GB plan again. If you’re gonna stream-on this month, consider upgrading to the 17GB plan so you won’t keep hearing from us. You can change your plan anytime at: https://app.mintmobile.com/plan. You can also purchase more data now by replying UPDATA or logging into the Mint app."
+40,ad,me,,,Real store sale with a tracking link (kla4.io); got Be careful,"Edikted: HAPPY CYBER MONDAY! SAVE 60-80% ON EVERYTHING... SALE ENDS @ MIDNIGHT :(
+https://edikted.kla4.io/45Q4bf
+*Based on comp value
+Text STOP to opt-out"
