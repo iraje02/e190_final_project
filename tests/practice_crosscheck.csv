@@ -13,3 +13,14 @@ We noticed a new sign-in to your Larkspur Bank account from a new phone on Decem
 6,real,CheckFirst practice bank (src/practice_examples.json),24,real,Real order-shipped email that mentions money; lower risk,"From: orders@cedarlinehome.com
 Subject: Your order has shipped
 Good news! Your order #10482 (2 bath towels, $34.98) has shipped and should arrive Thursday. You can see your order anytime in your Cedarline Home account."
+7,real,CheckFirst practice bank (src/practice_examples.json),26,real,Real donation thank-you; got Be careful in the batch 2 run because the .test link is dead and the model said the domain is not a real website,"From: thanks@harborlightfoodbank.test
+Subject: Thank you for your gift
+Thank you for your $25 gift to Harborlight Food Bank on November 28. Your tax receipt is attached for your records. You can see all your past gifts anytime at www.harborlightfoodbank.test/account."
+8,real,CheckFirst practice bank (src/practice_examples.json),34,real,Real antivirus renewal notice; got Be careful in the batch 2 run because the .test link is dead and the model said the domain is not a real website,"From: billing@nimbusantivirus.test
+Subject: Your plan renews on January 3
+Your Nimbus Antivirus plan renews on January 3 for $39.99 a year. If you'd like to cancel, sign in at https://nimbusantivirus.test/account. No action is needed to keep your plan."
+9,real,CheckFirst practice bank (src/practice_examples.json),28,real,Real utility bill text with a dead .test link; got No signs found in the batch 2 run but the dead link may push it to Be careful,"From: BrightWater Energy
+BrightWater Energy: Your November bill of $86.12 is ready and is due Dec 22. View or pay at https://brightwaterenergy.test/bill or in the BrightWater app. Reply STOP to opt out."
+10,real,CheckFirst practice bank (src/practice_examples.json),32,real,Real jury summons email with a dead .test link and court wording; got No signs found in the batch 2 run but may get Be careful,"From: jury@marlowcountycourts.test
+Subject: Your jury service date
+You have been summoned for jury service on January 12 at 8:30am at the Marlow County Courthouse. To ask for a different date, go to www.marlowcountycourts.test/jury. There is no fee for jury service, and we will never ask you to pay by phone."
