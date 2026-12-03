@@ -5,7 +5,7 @@ CheckFirst is a phone-friendly web page that helps older adults check whether a 
 **Live site:** https://e190finalproject-production.up.railway.app
 **Project site:** https://iraje02.github.io/checkfirst-site
 
-Built for ENGR 190BO (Fall 2026) at Harvey Mudd College by Ishita Raje.
+Built for ENGR 190BO (Fall 2026) at Harvey Mudd College by Ishita Raje. Class taught by Prof Brake and Prof Tsai.
 
 ## What it does
 
