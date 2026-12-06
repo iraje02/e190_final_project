@@ -312,3 +312,29 @@ After, on my phone: the drop-down is above the box, closed and then open.
 **Next.**
 1. **Practice mode:** add more than the current 12 questions. Each round has five questions, and it repeats a mix of them based on which ones people got right. So after one try, people can end up just knowing the answer to a question instead of learning to spot the scam. My assumption is that more examples, with no repeats, will help people spot more types of scams. I also think they'll get better at noticing the signs in a message or email that show it's a scam.
 2. **The 8 unnecessary warnings:** try to lower the 8 "be careful" warnings on real messages (unneeded worry, 8 of 42 in the last scam-tester run), to cut unnecessary stress. I want to find out what's causing them: the model itself, the prompt, or how the links are checked. Then I can fix it so the app gives useful information instead of neutral "be careful" warnings that don't help the user.
+
+## 2026-12-02 — A bigger practice bank, and fewer "Be careful" warnings on real messages
+
+**Stage:** Building
+
+**What I did.** I grew the practice bank from 12 to 48 messages in three batches (#40–#42). The Thanksgiving testers said practice mode was very helpful, but with only 12 messages, rounds of 5 repeat quickly. The new messages follow the FBI's elder-fraud scam types, with fictional brands and 555-01xx phone numbers. Practice went from 7 warning signs to 13. In batch 2 I gave the messages realistic web addresses, so they look like real scams. I also stopped phones from turning phone numbers, emails and addresses in messages into tappable links. Then I had the scam-tester run CheckFirst on the practice messages (#43), to see whether the checker and my answer key agree. While reading its results, I noticed that 4 real messages had the wrong category: they had taken the category of the scam they're paired with. So I fixed the answer key (#44).
+
+After that I worked on CheckFirst saying "Be careful" to real messages (#45). I added two of my own messages to the test set, a Mint Mobile data alert (real) and an Edikted sale email (an ad). I also started counting an ad that gets "Likely scam" as a false alarm. CheckFirst now follows tracker links to where they actually go. The prompt no longer gives reasons like "you may not have done this", which made normal messages sound suspicious.
+
+**What I learned.**
+- I was showing my friend how the app works with my own Mint and Edikted messages. I expected them to show up with no warning signs, but CheckFirst said "Be careful" to both.
+- Ads aren't meant to be scams. They're just promotional and spam, so a "Likely scam" on an ad is still a false alarm.
+- The 4 practice categories were my mistake in the answer key, not the checker's.
+- Running so many tests uses up a lot of my Glassroom budget, which has a limit. Some tests didn't pass because the Glassroom API key wasn't working, not because of a bug.
+
+**What changed because of it.**
+- **Practice is safer:** for safety, I don't want users to accidentally call someone, tap a link or email anybody from a practice message. So numbers, emails and addresses are no longer tappable (52da513).
+- **Fewer warnings:** in the before and after test runs, the agreement between CheckFirst and my practice answer key went from 3 of 13 to 10 of 13. The Edikted and Princess Polly ads went from "Be careful" to "No signs found". There were still no missed scams: 0 of 44 before, 0 of 49 after. Unneeded "Be careful" on real messages stayed about the same: 8 of 40 runs before, 9 of 40 after, from the same 4 messages, including my Mint message. That's OK for now, but I'll be working on fixing it.
+- **New logo and favicon (#47):** the tab looks nicer in a browser now. I kept my portfolio site's logo different on purpose, so I can tell the two apart just by looking at the browser tabs.
+- **Tap targets:** I tried bigger tap targets on a branch, but I didn't merge it. Before merging I looked at the website locally and didn't like how the UI looked.
+
+**Working with AI.** I added a note to CLAUDE.md about the Glassroom budget (#46). Some tests didn't pass because the Glassroom API key wasn't working. Also, running so many tests uses up a lot of my tokens, and I have a limit. The note says one check costs about $0.002 and lists 10 key messages to test while iterating, with the full test set only for the final run. Ideally this makes Claude Code think twice and only run the tests it needs. I also gave the scam-tester a second job, the practice cross-check, and it now records why a check failed (#43).
+
+**Evidence.** #40 (087c903), #41 (63f3276, 52da513), #42 (22a2cef), #43 (a47b651), #44 (00b4f47), #45 (43f1652, 7ba1c18, bf50d49), #46 (e25674c), #47 (111390f). Test runs before and after #45: [2026-12-02-0315.md](tests/results/2026-12-02-0315.md) and [2026-12-02-0333.md](tests/results/2026-12-02-0333.md). Practice cross-check: [practice_crosscheck_results.csv](tests/results/practice_crosscheck_results.csv).
+
+**Next.** I'll work on cutting the unneeded "Be careful" warnings on real messages. The PR suggested a code check that rejects the reasons the prompt bans, and an automatic retry when Glassroom fails. This tests my assumption that these warnings come from the model ignoring the prompt's rules, and that a check in the code can fix that without missing any scams.
