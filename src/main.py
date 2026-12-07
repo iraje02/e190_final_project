@@ -233,6 +233,8 @@ LINK_WORDS = {
 # before the model judges it. Header-only requests, so no page is ever downloaded or run.
 MAX_REDIRECTS = 5
 FOLLOW_TIME_LIMIT = 5  # seconds for one link, all its redirects together
+# Trackers like app.link give non-browsers a JavaScript page instead of a redirect, so ask as a normal browser.
+BROWSER_NAME = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
 
 def is_public_host(host):
@@ -275,7 +277,7 @@ def follow_link(link):
                 url,
                 allow_redirects=False,
                 timeout=time_left,
-                headers={"User-Agent": "CheckFirst link checker"},
+                headers={"User-Agent": BROWSER_NAME},
             )
             # Some link trackers refuse HEAD or say "not found" to it, but answer a normal visit.
             # So ask once more with GET. stream=True stops after the headers, and close() hangs
@@ -288,7 +290,7 @@ def follow_link(link):
                     url,
                     allow_redirects=False,
                     timeout=time_left,
-                    headers={"User-Agent": "CheckFirst link checker"},
+                    headers={"User-Agent": BROWSER_NAME},
                     stream=True,
                 )
                 response.close()
@@ -332,6 +334,56 @@ RESULT_SCHEMA = {
     "required": ["level", "reasons", "next_step", "topic"],
     "additionalProperties": False,
 }
+
+# Words that show a reason the prompt already says is not a warning sign by itself:
+# "you may not have done this", and a shortened, broken or redirecting link.
+BANNED_PHRASES = (
+    "may not have", "may not remember", "didn't ask", "did not ask", "didn't request",
+    "shortened", "shortening", "doesn't work", "does not work", "redirect",
+)
+
+# Added to the user's turn when the model is asked a second time.
+RETRY_REMINDER = (
+    "Reminder: a shortened link, a link that doesn't work, a link that redirects, and "
+    '"you may not have done this" are not warning signs by themselves and are never reasons. '
+    "Judge the rest of the message as usual."
+)
+
+
+def banned_reasons(reasons):
+    """The reasons that contain one of BANNED_PHRASES."""
+    return [reason for reason in reasons if any(phrase in reason.lower() for phrase in BANNED_PHRASES)]
+
+
+def ask_model(user_turn):
+    """Ask the model for a verdict. If the call fails, try once more. Returns (result, usage)."""
+    # Glassroom speaks the OpenAI API, so we use the OpenAI SDK pointed at it.
+    # The key comes from the GLASSROOM_API_KEY environment variable.
+    client = OpenAI(base_url=GLASSROOM_URL, api_key=os.environ["GLASSROOM_API_KEY"])
+    for attempt in (1, 2):
+        try:
+            resp = client.chat.completions.create(
+                model=MODEL,
+                max_tokens=1024,
+                response_format={
+                    "type": "json_schema",
+                    "json_schema": {"name": "check_result", "schema": RESULT_SCHEMA},
+                },
+                messages=[
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": user_turn},
+                ],
+            )
+            result = json.loads(resp.choices[0].message.content)
+            if result["level"] not in ("likely_scam", "be_careful", "no_signs_found"):
+                raise ValueError("unknown level")
+            if not 2 <= len(result["reasons"]) <= 3 or not result["next_step"].strip():
+                raise ValueError("answer is missing reasons or a next step")
+            return result, resp.usage
+        except Exception as error:
+            print(f"Model call failed (try {attempt} of 2): {error!r}")
+            if attempt == 2:
+                raise
 
 
 # Request bodies. SQLModel without table=True works like a plain Pydantic model.
@@ -395,51 +447,52 @@ def check(body: CheckRequest):
         link_note = "<link_check>\n" + "\n".join(lines) + "\n</link_check>"
 
     # 2. Ask the model, giving it the message and the link results.
+    user_turn = f"<message>\n{message}\n</message>\n\n{link_note}"
     try:
-        # Glassroom speaks the OpenAI API, so we use the OpenAI SDK pointed at it.
-        # The key comes from the GLASSROOM_API_KEY environment variable.
-        client = OpenAI(base_url=GLASSROOM_URL, api_key=os.environ["GLASSROOM_API_KEY"])
-        resp = client.chat.completions.create(
-            model=MODEL,
-            max_tokens=1024,
-            response_format={
-                "type": "json_schema",
-                "json_schema": {"name": "check_result", "schema": RESULT_SCHEMA},
-            },
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": f"<message>\n{message}\n</message>\n\n{link_note}"},
-            ],
-        )
-
-        result = json.loads(resp.choices[0].message.content)
-        if result["level"] not in ("likely_scam", "be_careful", "no_signs_found"):
-            raise ValueError("unknown level")
-        if not 2 <= len(result["reasons"]) <= 3 or not result["next_step"].strip():
-            raise ValueError("answer is missing reasons or a next step")
-        # Keep the topic short even if the model goes over 6 words.
-        result["topic"] = " ".join(result["topic"].split()[:6]) or "Message"
+        result, usage = ask_model(user_turn)
     except Exception as error:
-        # Any failure (no key, network, bad JSON) gets the same plain message.
+        # Both tries failed (no key, network, bad JSON): the same plain message, never a made-up verdict.
         print(f"Check failed: {error!r}")
         raise HTTPException(status_code=503, detail=CHECK_FAILED)
+    input_tokens = usage.prompt_tokens if usage else 0
+    output_tokens = usage.completion_tokens if usage else 0
 
-    # 3. If Google flagged any link, it's a likely scam no matter what the model said (CONTRACT.md).
+    # 3. A "be careful" that leans on a reason the prompt forbids: ask once more with a reminder,
+    # and use that verdict. The code never picks a verdict itself.
+    if result["level"] == "be_careful" and banned_reasons(result["reasons"]):
+        print(f"Asking again, banned reasons: {banned_reasons(result['reasons'])}")
+        try:
+            result, usage = ask_model(user_turn + "\n\n" + RETRY_REMINDER)
+            input_tokens += usage.prompt_tokens if usage else 0
+            output_tokens += usage.completion_tokens if usage else 0
+            # If it still gives banned reasons, keep its verdict but don't show those reasons,
+            # as long as at least 2 others are left (CONTRACT.md: 2-3 reasons). Otherwise show them as they are.
+            kept = [reason for reason in result["reasons"] if reason not in banned_reasons(result["reasons"])]
+            if len(kept) >= 2:
+                result["reasons"] = kept
+        except Exception as error:
+            # The second ask failed, so keep the first answer, which the model did give.
+            print(f"Second ask failed, keeping the first answer: {error!r}")
+
+    # Keep the topic short even if the model goes over 6 words.
+    result["topic"] = " ".join(result["topic"].split()[:6]) or "Message"
+
+    # 4. If Google flagged any link, it's a likely scam no matter what the model said (CONTRACT.md).
     if "suspected_phishing" in link_results.values() or "suspected_malware" in link_results.values():
         result["level"] = "likely_scam"
 
     result["links"] = [{"url": link, "result": link_results[link]} for link in links]
     result["link_check"] = link_check
 
-    # 4. Save when, how risky and the topic (never the message itself). If this fails, the result still shows.
-    usage = resp.usage  # how many tokens the model read and wrote, for keeping an eye on cost
+    # 5. Save when, how risky and the topic (never the message itself). If this fails, the result still shows.
+    # The token counts (both asks added up) are for keeping an eye on cost.
     save_row(Check(
         device_code=body.code,
         level=result["level"],
         topic=result["topic"],
         link_check=link_check,
-        input_tokens=usage.prompt_tokens if usage else None,
-        output_tokens=usage.completion_tokens if usage else None,
+        input_tokens=input_tokens,
+        output_tokens=output_tokens,
     ))
     return result
 
