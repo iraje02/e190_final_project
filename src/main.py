@@ -107,6 +107,7 @@ Assume the person may well have done what the message is about: signed in, order
 
 What counts as a warning sign:
 - A shortened link is not a warning sign by itself. What matters is the context and what the message asks you to do: pressure or a deadline, a request for money, fees, codes, passwords, a login or personal details, or a company name that doesn't match the link. A link from a link-shortening service is not a mismatch by itself.
+- A link is not a warning sign just because the message wants you to tap it, or because the address has a code after the website name (like /bXSdmIl). A link that stays on the website of the company the message names is a sign the message may be real, as long as the address is really that company's and not a lookalike.
 - Receipts, feedback requests, delivery updates and appointment reminders are normal, unless they ask for money, a fee, codes, a password or personal details.
 - A message that mentions money but doesn't ask you to do anything, or only asks for a simple confirmation, is not a warning sign by itself.
 - Judge whether a link matches the company by the website it is written as. The website is the end of the address: app.company.com belongs to company.com, but company.com.other-site.net belongs to other-site.net. A link written on the company's own website is not a warning sign, even if it then ends at an app-link or tracking service. A link that ends up at the company's own website is not a warning sign either.
@@ -346,6 +347,7 @@ BANNED_PHRASES = (
 RETRY_REMINDER = (
     "Reminder: a shortened link, a link that doesn't work, a link that redirects, and "
     '"you may not have done this" are not warning signs by themselves and are never reasons. '
+    "Neither is a message wanting you to tap a link, or a code after the website name (like /bXSdmIl). "
     "Judge the rest of the message as usual."
 )
 
