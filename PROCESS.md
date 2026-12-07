@@ -338,3 +338,28 @@ After that I worked on CheckFirst saying "Be careful" to real messages (#45). I 
 **Evidence.** #40 (087c903), #41 (63f3276, 52da513), #42 (22a2cef), #43 (a47b651), #44 (00b4f47), #45 (43f1652, 7ba1c18, bf50d49), #46 (e25674c), #47 (111390f). Test runs before and after #45: [2026-12-02-0315.md](tests/results/2026-12-02-0315.md) and [2026-12-02-0333.md](tests/results/2026-12-02-0333.md). Practice cross-check: [practice_crosscheck_results.csv](tests/results/practice_crosscheck_results.csv).
 
 **Next.** I'll work on cutting the unneeded "Be careful" warnings on real messages. The PR suggested a code check that rejects the reasons the prompt bans, and an automatic retry when Glassroom fails. This tests my assumption that these warnings come from the model ignoring the prompt's rules, and that a check in the code can fix that without missing any scams.
+
+## 2026-12-06 — Fewer "Be careful" warnings on real messages, and finding the real cause
+
+**Stage:** Test → Prototype (loop)
+
+**What I did.** My Dec 2 runs showed CheckFirst still saying "Be careful" to real messages in 9 of 40 runs. I assumed the model was ignoring my prompt's rule against reasons like "you may not have done this." So I had Claude Code diagnose each message before changing anything, sorting every reason into a link problem, a real scam sign, or the model being overcautious.
+
+First I added a second ask (#49): if the model gives a banned reason, the app asks it once more with a reminder. The code never changes a verdict to "No signs found" by itself. That fixed practice #19 and #40 but not Mint, because the model reworded around my phrase list. Claude Code suggested adding more words to the list ("tracking", "signed up"), but I said no, because those are real scam signs too.
+
+Looking closer at Mint (#39) showed the real cause: its link goes through app.link, which sends a normal browser a redirect but sends anything else a page that forwards with JavaScript. My checker introduced itself as "CheckFirst link checker", so it never got past app.link, and the model saw a link ending at a tracking site. I switched the checker to a normal browser name and added a line to CONTRACT.md saying so. Mint and bigbasket now get "No signs found."
+
+For the last ones (#50), I added one general prompt rule: tapping a link, or a code at the end of the address, isn't a warning sign by itself. I made it say what isn't a warning sign rather than telling the model which verdict to pick, because that could push a lookalike site to "No signs." I reworded practice #48 so the papers are mailed home and you look up the firm's number yourself. That's also the safe habit practice should teach. I also fixed two Safe Browsing problems (#51): the API key was being printed in logs (I made a new key), and one bad link no longer makes Google reject the whole lookup.
+
+**What I learned.**
+- My first guess was wrong. Most of the problem was how the link checker introduced itself, not the prompt.
+- Banning more words just makes the model reword, and some of those words are real scam signs.
+- Not every "Be careful" is wrong. I aimed the new link rule at TopResume (#30), but it still got "Be careful" every time. I decided that's defensible, because "you asked for X, it's ready, tap here" is a classic phishing opener. I kept #34 on purpose, because a casual text about money from an unknown number is how "wrong number" scams start.
+
+**What changed because of it.** Since my Dec 2 entry, unneeded "Be careful" on real messages went from 9 of 40 runs to 5 of 45. Missed scams stayed at 0 the whole time, and scam #12 got stricter ("Likely scam" every run). Practice cross-check agreement went from 10 of 13 to 12 of 13.
+
+**Working with AI.** I had Claude Code diagnose before fixing each time, and I turned down two of its suggestions: widening the phrase list, and a prompt rule that would have told the model which verdict to choose. I also stopped it from merging its own PRs, so I reviewed and merged #49, #50 and #51 myself. One full test run failed halfway (63 of 120 checks) because it hit the Glassroom $1-per-5-hours limit, which is why my CLAUDE.md budget note matters.
+
+**Evidence.** #49 (86930cb, 8152df5), #50 (c140990, c611cc7, 7913a70, 30a64f6), #51 (f6b67ba). Test runs: [2026-12-02-0333.md](tests/results/2026-12-02-0333.md) (before), [2026-12-06-1943.md](tests/results/2026-12-06-1943.md) (after #49), [2026-12-06-2120.md](tests/results/2026-12-06-2120.md) (after #50). Practice cross-check: [practice_crosscheck_results.csv](tests/results/practice_crosscheck_results.csv).
+
+**Next.** Make sure everything is ready for demo day on Monday, December 7, then finalize the site and the report so everything is ready for submission on Tuesday.
