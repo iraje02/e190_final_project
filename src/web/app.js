@@ -201,6 +201,8 @@ const PILLS = {
   suspected_phishing: { text: "Suspected phishing", className: "pill" },
   suspected_malware: { text: "Suspected malware", className: "pill" },
   no_match: { text: "Google hasn't flagged this link yet. New scam links often aren't listed.", className: "link-note" },
+  // A link that isn't a real web address, so Google couldn't look it up.
+  not_checked: { text: "Google couldn't check this link. That doesn't mean it's safe.", className: "link-note" },
 };
 
 function showLinks(links, linkCheck) {

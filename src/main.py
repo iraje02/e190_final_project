@@ -179,13 +179,30 @@ def with_scheme(link):
     return "http://" + link
 
 
+def is_web_address(link):
+    """False for a link Google would refuse, like http://bank:netbank.com (the part after
+    ":" isn't a port number). One such link makes Google reject the whole lookup."""
+    try:
+        parts = urlsplit(with_scheme(link))
+        parts.port  # raises ValueError if the port isn't a number
+    except ValueError:
+        return False
+    return bool(parts.hostname)
+
+
 def check_links_with_google(links):
     """Look up all the links in one Safe Browsing request.
 
-    Returns {link: "suspected_phishing" | "suspected_malware" | "no_match"}.
+    Returns {link: "suspected_phishing" | "suspected_malware" | "no_match" | "not_checked"}.
+    A link that isn't a real web address is left out of the lookup and marked "not_checked".
     Raises an exception if the lookup can't be done (no key, timeout, error),
     so the caller never mistakes a failed check for a clean one.
     """
+    not_checked = {link: "not_checked" for link in links if not is_web_address(link)}
+    links = [link for link in links if link not in not_checked]
+    if not links:
+        return not_checked
+
     body = {
         "client": {"clientId": "checkfirst", "clientVersion": "1.0"},
         "threatInfo": {
@@ -200,9 +217,10 @@ def check_links_with_google(links):
             "threatEntries": [{"url": with_scheme(link)} for link in links],
         },
     }
+    # The key goes in a header, not the web address, so error messages never print it.
     response = requests.post(
         SAFE_BROWSING_URL,
-        params={"key": os.environ["SAFE_BROWSING_API_KEY"]},
+        headers={"X-Goog-Api-Key": os.environ["SAFE_BROWSING_API_KEY"]},
         json=body,
         timeout=5,
     )
@@ -217,7 +235,7 @@ def check_links_with_google(links):
                     results[link] = "suspected_phishing"
                 else:
                     results[link] = "suspected_malware"
-    return results
+    return results | not_checked
 
 
 # How each result is described to the model inside <link_check>.
