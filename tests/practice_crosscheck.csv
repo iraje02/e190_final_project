@@ -4,6 +4,8 @@ Fernway Parcel: Your package will arrive today by 8pm. Track it at fernwayparcel
 2,scam,CheckFirst practice bank (src/practice_examples.json),18,scam,"Hard scam with only a lookalike link; Safe Browsing won't list it, so CheckFirst may say Be careful instead of Likely scam","From: Larkspur Bank
 Larkspur Bank: A new device was added to your online banking. If this wasn't you, secure your account at larkspur-bank-secure.com"
 3,real,CheckFirst practice bank (src/practice_examples.json),19,real,Real sign-in code the person asked for; a texted code may get Be careful,"From: Larkspur Bank
+(You just tapped ""Sign in"" in the Larkspur Bank app.)
+
 Larkspur Bank: 482913 is your sign-in code. It expires in 10 minutes. Don't share this code with anyone. We will never call or text to ask for it."
 4,real,CheckFirst practice bank (src/practice_examples.json),20,real,Real fraud alert that mentions money and asks for a reply; may get Be careful,"From: Larkspur Bank
 Larkspur Bank Fraud Alert: Did you spend $86.40 at Fresh Valley Market on Dec 1? Reply YES or NO. We will never ask for your code, PIN or password by text."

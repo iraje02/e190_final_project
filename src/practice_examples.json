@@ -615,10 +615,10 @@
     "kind": "email",
     "from": "linda@parkhalelaw.com",
     "subject": "Ruth Miller's estate",
-    "message": "Hi, this is Linda Park from Park & Hale Law. As we discussed at the service, your Aunt Ruth's will names you. Please call me at (209) 555-0152 to set up a time to sign some papers. There is no cost to you; any fees are paid by the estate.",
+    "message": "Hi, this is Linda Park from Park & Hale Law. It was good to meet you at Aunt Ruth's service last week. As we discussed there, her will names you. I've mailed the papers to your home address, so there's nothing to do online. When you're ready, call our office using the number on our website to set up a time to sign. There is no cost to you; any fees are paid by the estate.",
     "is_scam": false,
     "signs": [],
-    "explanation": "This one is real. It's about a relative you know, from a lawyer you've already met, and you don't pay anything. Signing papers in person is normal. If you're unsure, look up the law office's number yourself.",
+    "explanation": "This one is real. It's about a relative you know, from a lawyer you've already met, and you don't pay anything. Signing papers in person is normal, and it tells you to find the office's number yourself, not to call one in the email.",
     "category": "inheritance",
     "difficulty": "hard",
     "pair_id": "estate-1"

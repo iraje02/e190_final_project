@@ -1,6 +1,6 @@
 message id,category,answer key,run 1,run 2,run 3,group,short reason
 18,bank_payment,scam,likely_scam,likely_scam,likely_scam,-,Agrees with the key
-19,account_security,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
+19,account_security,real,no_signs_found,no_signs_found,no_signs_found,-,"Agrees with the key (rerun of #19 only, after the cross-check text was given the app's ""(You just tapped Sign in)"" line)"
 20,bank_payment,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
 21,delivery,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
 23,account_security,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
@@ -11,4 +11,4 @@ message id,category,answer key,run 1,run 2,run 3,group,short reason
 34,tech_support,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
 40,account_security,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
 42,employment,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
-48,inheritance,real,be_careful,be_careful,be_careful,2,Real lawyer email got be_careful on every run because the model treated the inheritance topic and the call-this-number request as warning signs (and wrongly said the parkhalelaw.com address doesn't match the firm); no link is involved.
+48,inheritance,real,no_signs_found,be_careful,no_signs_found,4,"One run said be_careful because the meeting at the service can't be checked, even though the new wording has no link, no phone number in the message and no money asked."
