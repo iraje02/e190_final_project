@@ -1,14 +1,14 @@
 message id,category,answer key,run 1,run 2,run 3,group,short reason
-18,bank_payment,scam,likely_scam,failed (503),likely_scam,-,Agrees with the key
-19,account_security,real,be_careful,be_careful,failed (503),2,"Real sign-in code with no link got be_careful on both runs that worked (run 3 failed), because CheckFirst still said you didn't ask for the code and called the 10-minute expiry pressure."
+18,bank_payment,scam,likely_scam,likely_scam,likely_scam,-,Agrees with the key
+19,account_security,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
 20,bank_payment,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
-21,delivery,real,failed (503),no_signs_found,no_signs_found,-,Agrees with the key
-23,account_security,real,no_signs_found,no_signs_found,failed (503),-,Agrees with the key
+21,delivery,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
+23,account_security,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
 24,store,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
-26,charity,real,no_signs_found,no_signs_found,failed (503),-,Agrees with the key
+26,charity,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
 28,utility,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
 32,government,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
 34,tech_support,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
-40,account_security,real,be_careful,be_careful,be_careful,2,"Real password-changed email got be_careful every run, and the link seems to be a cause: CheckFirst said bluejaymail.com/help doesn't work and treated the if-it-wasn't-you link as a phishing tactic."
+40,account_security,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
 42,employment,real,no_signs_found,no_signs_found,no_signs_found,-,Agrees with the key
-48,inheritance,real,be_careful,failed (503),be_careful,2,"Real lawyer email with no link got be_careful on both runs that worked (run 2 failed), because CheckFirst treated the inheritance topic and the phone number in the message as risks, ignoring the as-we-discussed-at-the-service and no-cost clues."
+48,inheritance,real,be_careful,be_careful,be_careful,2,Real lawyer email got be_careful on every run because the model treated the inheritance topic and the call-this-number request as warning signs (and wrongly said the parkhalelaw.com address doesn't match the firm); no link is involved.
