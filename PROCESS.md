@@ -410,3 +410,27 @@ For the last ones (#50), I added one general prompt rule: tapping a link, or a c
 **Evidence.** #49 (86930cb, 8152df5), #50 (c140990, c611cc7, 7913a70, 30a64f6), #51 (f6b67ba). Test runs: [2026-12-02-0333.md](tests/results/2026-12-02-0333.md) (before), [2026-12-06-1943.md](tests/results/2026-12-06-1943.md) (after #49), [2026-12-06-2120.md](tests/results/2026-12-06-2120.md) (after #50). Practice cross-check: [practice_crosscheck_results.csv](tests/results/practice_crosscheck_results.csv).
 
 **Next.** Make sure everything is ready for demo day on Monday, December 7, then finalize the site and the report so everything is ready for submission on Tuesday.
+
+## 2026-12-08 — Demo Day practice
+
+**Stage:** Test
+
+**What I did.** On Monday, Dec 7, I practiced my Demo Day demo, and four people filled out feedback cards. All four said it worked live, they could read the screen, and the QR code took them to the site. Dave liked that the LLM can follow links; his fix was to take out manual pasting if possible. Prof. Brake tried it and liked the practice modes, and asked about making it reachable directly by text or email. Prof. Tsai only watched. He asked how reliable it is and said I answered pretty well with my evaluation set, but could explain how I tuned the LLM in more detail. His fix was to add the sender of the email or text. André tried it, didn't get stuck anywhere, and suggested a language feature.
+
+**What I learned.** 3 of the 4 were asking for a way to forward messages instead of copying and pasting. That would be especially helpful for people who use email. But when I asked the elders at Thanksgiving, they said email isn't common for them, so I'm keeping email forwarding as a stretch goal. André's language idea connects to Thanksgiving too: I used Spanish there, but only through Google's browser translation, not anything built into CheckFirst.
+
+**What changed because of it.** I finished the change Nathan asked for at the Dec 2 pod share-out. The pasted message now sits right under the verdict on the result screen, instead of at the very bottom (#56).
+
+**Evidence.** #56 (685dc50). Feedback cards from Demo Day practice:
+
+![Dave's feedback card](process/2026-12-07-demo-practice-dave.jpg)
+![Prof. Brake's feedback card](process/2026-12-07-demo-practice-brake.jpg)
+![Prof. Tsai's feedback card](process/2026-12-07-demo-practice-tsai.jpg)
+![André's feedback card](process/2026-12-07-demo-practice-andre.jpg)
+
+**Next.**
+- Explain how I tuned the LLM in more detail (the prompt rules, asking again when it gives a banned reason, and the scam-tester runs), so I can answer Prof. Tsai's question better. This tests whether my test set really shows people the app is reliable.
+- Add a language option, starting with Spanish, from André's suggestion and the Thanksgiving test. This tests whether a built-in language works better than Google's browser translation. First the banned-phrase check and the test set need Spanish versions.
+- Keep email forwarding (Mailgun) as a stretch goal. Dave, Prof. Brake and Prof. Tsai all pointed at getting rid of pasting, but the Thanksgiving elders don't use email. This tests whether forwarding helps the older adults I'm building for, or mostly people who use email a lot.
+- Keep tuning the remaining "Be careful" answers on real messages (5 of 45 now) without missing any scams. This tests how low unneeded warnings can go before scams start slipping through.
+- Show CheckFirst to my own grandparents, who I built it for. This tests whether they can use it on their own, without a caregiver nearby.
