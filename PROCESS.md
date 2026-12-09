@@ -2,6 +2,33 @@
 
 CheckFirst: a phone-friendly web page that helps older adults check whether a message is a scam, and practice spotting scams.
 
+## 2026-11-04 — Paper sketch and first mockup
+
+*(Added late, on Dec 8, from my sketches.)*
+
+**Stage:** Ideate, Define, Prototype, Test
+
+**What I did.** Before CheckFirst I had other ideas: what happens to leftover food at the Hoch, how busy Mudd study spots, the machine shop and the makerspace are, cooking help for elders, and an app that helps elders manage their hospital bills and documents. I narrowed it down to scam help for older adults. My first point-of-view statement, from my proposal, was: "Older adults who live on their own need to check whether a text or email is safe and get their tech questions answered, because asking family every time feels like a burden, and help isn't always there when they need it." On Oct 29 I drew a paper sketch of three screens. The home page had three choices: check a text or email, ask a tech question, and practice for scams. The check page had a paste box, "how to copy/paste", "add screenshot" and "who sent it?". The result page had "Strong warning signs", reasons, and "Call bank: +1 xxx". On Nov 4 I turned the sketch into a mockup and showed it at the prototype presentation to all my classmates.
+
+**What I learned.** I chose scam help because I wanted to build something my grandparents would use, but that a larger audience of other elders could also use, and that's accessible for everyone. Cooking help already has a lot of competing apps, and it would have to account for many dietary issues (diabetes, cholesterol, etc.). Medical bills and documents raised privacy issues. At the prototype presentation, my classmates made a good point about "Help with my phone" and other tech help: instructions could be misleading because phone models and brands are all different.
+
+**What changed because of it.** From the sketch to the mockup:
+- I dropped "who sent it?" because it's simpler to just paste.
+- I dropped "add screenshot" because it was part of a feature meant to help with any tech issue. I ditched that so I could properly focus on the scam check and practice.
+- The result became a plain verdict ("This looks like a scam / Please don't tap the link") with numbered reasons and a note that it's a computer's best guess.
+- The advice changed from calling a phone number to checking the company's own app or website, because scammers fake numbers, and looking up the official contact yourself is a safer habit to teach.
+- The tech question became step-by-step "Help with my phone" for iPhone or Android.
+- I added a "Your recent checks" list.
+
+After my classmates' feedback, I dropped "Help with my phone" and kept it as a stretch goal. My point-of-view statement was rewritten on Nov 29 (see that entry).
+
+**Evidence.** No commits; this entry is my paper sketch and mockup.
+
+![Paper sketch of the home, check and result screens](process/2026-10-29-paper-sketch.png)
+![First mockup](process/2026-11-04-mockup.png)
+
+**Next.** The clickable mockup in my Nov 15 entry.
+
 ## 2026-11-14 — Building something for my grandparents
 
 **Stage:** Empathize, Define, Ideate
