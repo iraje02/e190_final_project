@@ -369,6 +369,23 @@ After that I worked on CheckFirst saying "Be careful" to real messages (#45). I 
 
 **Next.** I'll work on cutting the unneeded "Be careful" warnings on real messages. The PR suggested a code check that rejects the reasons the prompt bans, and an automatic retry when Glassroom fails. This tests my assumption that these warnings come from the model ignoring the prompt's rules, and that a check in the code can fix that without missing any scams.
 
+## 2026-12-02 — Pod share-out
+
+**Stage:** Test
+
+**What I did.** On Wednesday, Dec 2, I showed my pod my demo video, my portfolio site and the live app. Hunter and Nathan filled out worksheets.
+
+**What I learned.** Hunter said the practice page was the most effective part of the video. The most confusing part was how it connects to your phone. He found the app easily from the site and did the main task smoothly. He liked the text-size slider. He suggested a high-contrast mode, maybe a simpler version of the page, and pop-up directions as you explore. For Nathan, the most effective part was seeing the LLM explain why a message was or wasn't a scam, and he said the video was clear. He suggested moving the pasted message to the top of the result so you can still see it. The first time he submitted a check, he got an error; I don't know what caused it. His main ask was to cut down and simplify the portfolio site. Overall, I learned that my video was filmed on a laptop, which made it confusing how CheckFirst works on your phone.
+
+**What changed because of it.** I redid the demo video on a phone, so it shows how it works on a phone, and I trimmed the portfolio site.
+
+**Evidence.** No commits; the video and portfolio site aren't in this repo. Hunter's and Nathan's worksheets:
+
+![Hunter's pod share-out worksheet](process/2026-12-02-pod-hunter.jpg)
+![Nathan's pod share-out worksheet](process/2026-12-02-pod-nathan.jpg)
+
+**Next.** Add a high-contrast mode, and move the pasted message to the top of the result.
+
 ## 2026-12-06 — Fewer "Be careful" warnings on real messages, and finding the real cause
 
 **Stage:** Test → Prototype (loop)
