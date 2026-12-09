@@ -247,6 +247,14 @@
       </div>
     </div>
 
+    <!-- Right under the verdict, so people can still see what they checked. -->
+    <div class="card-flat pasted-card">
+      <h2 style="font-size:1rem">The message you pasted</h2>
+      <p id="pasted" class="pasted"></p>
+      <!-- Shown only when the message is too long to fit in a few lines. -->
+      <button id="pasted-toggle" class="btn btn-ghost" aria-expanded="false" aria-controls="pasted" hidden>Show the whole message</button>
+    </div>
+
     <div class="result-grid">
       <div class="card">
         <h2 id="reasons-title" style="font-size:1.3rem">Warning signs found</h2>
@@ -266,10 +274,6 @@
           <!-- Always shown, so the contract's money rule never depends on the AI remembering it. -->
           <p class="money-rule">Never send money, gift cards, passwords or codes because a message asks. If you're not sure, call the company using a phone number you already trust, not one in the message.</p>
           <button class="btn btn-block" data-again>Check another message</button>
-        </div>
-        <div class="card-flat">
-          <h2 style="font-size:1rem">The message you pasted</h2>
-          <p id="pasted" class="pasted"></p>
         </div>
       </div>
     </div>
