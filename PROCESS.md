@@ -384,7 +384,7 @@ After that I worked on CheckFirst saying "Be careful" to real messages (#45). I 
 ![Hunter's pod share-out worksheet](process/2026-12-02-pod-hunter.jpg)
 ![Nathan's pod share-out worksheet](process/2026-12-02-pod-nathan.jpg)
 
-**Next.** Add a high-contrast mode, and move the pasted message to the top of the result.
+**Next.** Move the pasted message to the top of the result. I previewed a high-contrast mode, but decided not to add it, because the current look is already clear enough.
 
 ## 2026-12-06 — Fewer "Be careful" warnings on real messages, and finding the real cause
 
