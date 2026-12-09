@@ -80,7 +80,10 @@ CheckFirst: a phone-friendly web page that helps older adults check whether a me
 
 **What changed because of it.** This demo made me realize I want to add email forwarding, so the whole email reaches the check with its real links intact instead of only what shows when you copy it. I also want to fix how a link pasted on its own gets judged without the rest of the message. Because of Fia's feedback, I'll make the top tab change color so you can see which one you're on. Because of Carlos's feedback, I'll add more practice examples, using an integrated AI to write them.
 
-**Evidence.** No new commits; this entry is the design review itself.
+**Evidence.** Carlos's and Fia's design review worksheets.
+
+![Carlos's design review worksheet](process/2026-11-16-design-review-carlos.jpg)
+![Fia's design review worksheet](process/2026-11-16-design-review-fia.jpg)
 
 **Next.** First, make the changes from the design review. Second, build the email forwarding method. Third, interview other people, specifically older adults.
 
