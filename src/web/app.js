@@ -191,7 +191,30 @@ function showResult(message, data) {
   document.getElementById("pasted").textContent = message;
   showLinks(data.links, data.link_check);
   go("result");
+  fitPasted();  // after go(), because the box has to be on screen to be measured
 }
+
+// ===== 6a. The message you pasted =====
+// A long message shows only its first few lines, with a button to see the rest.
+const pasted = document.getElementById("pasted");
+const pastedToggle = document.getElementById("pasted-toggle");
+
+function fitPasted() {
+  pasted.classList.add("short");
+  // scrollHeight is the full text's height; clientHeight is the part that shows.
+  const cutOff = pasted.scrollHeight > pasted.clientHeight;
+  if (!cutOff) pasted.classList.remove("short");  // short message: show it all, no button
+  pastedToggle.hidden = !cutOff;
+  pastedToggle.setAttribute("aria-expanded", "false");
+  pastedToggle.textContent = "Show the whole message";
+}
+
+pastedToggle.addEventListener("click", () => {
+  const isOpen = pastedToggle.getAttribute("aria-expanded") === "true";
+  pastedToggle.setAttribute("aria-expanded", String(!isOpen));
+  pasted.classList.toggle("short", isOpen);
+  pastedToggle.textContent = isOpen ? "Show the whole message" : "Show less";
+});
 
 // ===== 6b. Link check (Google Safe Browsing) =====
 // The words and style for each result the API can return.

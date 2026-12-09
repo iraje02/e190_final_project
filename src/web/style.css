@@ -215,6 +215,12 @@ textarea:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 4px 
 .todo p { margin-top: 10px; font-size: 1.1rem; }
 .todo .btn { margin-top: 22px; background: var(--cream); color: var(--ink); }
 .pasted { margin-top: 12px; padding: 16px; border-radius: 14px; background: var(--cream); font-size: .9rem; white-space: pre-wrap; border-left: 4px solid var(--rust); }
+/* The pasted message sits under the verdict. A long one shows about 4 lines until "Show the whole message" is tapped. */
+.pasted-card { margin-top: 24px; }
+/* 4 lines plus the 16px top padding, so it cuts cleanly after the 4th line. */
+.pasted.short { max-height: calc(4 * 1.55em + 16px); overflow: hidden; }
+/* Smaller text and side padding than other buttons, so the label fits on one line on a phone. */
+#pasted-toggle { margin-top: 12px; padding: 0 18px; font-size: .9rem; }
 .pasted mark { background: #F9D9C6; color: inherit; border-radius: 3px; padding: 0 2px; }
 .disclaimer { margin-top: 22px; font-size: .85rem; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; }
 .links-check { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); font-size: .85rem; }
